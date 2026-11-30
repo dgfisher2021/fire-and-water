@@ -271,7 +271,8 @@ How it works:
 - Only songs in the app are published. A catalogue entry with no `appId` appears nowhere.
 - A style prompt the catalogue marks `styleTruncated` is published as it is on file and labelled truncated in every output; a song with no prompt on file says so.
 - Audio links point at the media CDN with the file's version when `VITE_MEDIA_BASE` is set (as in the deploy), else at the site itself.
-- Caddy (`deploy/railway/Caddyfile`) serves `.md` as `text/markdown` and `.txt` and `.json` with `charset=utf-8`, all compressed, and the service worker leaves those addresses alone.
+- Caddy (`deploy/railway/Caddyfile`) serves `.md` as `text/markdown` and `.txt` and `.json` with `charset=utf-8`, all compressed, answers a text file that does not exist with a 404 (not the app shell), and the service worker leaves those addresses alone. `scripts/caddy-check.sh` serves `dist/` with that Caddyfile in the Caddy image and checks all of it; CI runs it after every build, and locally it needs Docker.
+- `pnpm preview` serves a song page at `/lyrics/<id>` as Caddy does (a small middleware in the plugin).
 
 ## Lyrics
 

@@ -42,7 +42,9 @@
 
 	# A song link has its own page (the same app, with that song's title,
 	# cover and full text for readers with no JavaScript); other client
-	# routes fall back to the app shell.
-	try_files {path} {path}/index.html /index.html
+	# routes fall back to the app shell. A text file is a document of its
+	# own: one that is missing is a 404, never the shell under a text type.
+	@route not path *.md *.txt *.json *.xml
+	try_files @route {path} {path}/index.html /index.html
 	file_server
 }

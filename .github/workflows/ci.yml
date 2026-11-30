@@ -136,6 +136,12 @@ jobs:
           VITE_MEDIA_BASE: ${{ vars.MEDIA_BASE }}
         run: pnpm build
 
+      # The deploy's own Caddyfile, in the Caddy image, serving this build:
+      # song pages with their lyrics, the text files and their types, and a
+      # 404 for a text file that is not there.
+      - name: Caddy serves the site
+        run: scripts/caddy-check.sh
+
       # Deploying with the CDN: every song must already answer there, and
       # then the songs stay out of the Railway upload.
       - name: Songs are live on the media CDN
