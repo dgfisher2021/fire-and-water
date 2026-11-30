@@ -29,7 +29,10 @@ export const Route = createFileRoute('/lyrics/$track')({
   validateSearch: (search: Partial<LyricsSearch>): LyricsSearch =>
     searchSchema.parse(search),
   beforeLoad: ({ params, location }) => {
-    if (!location.pathname.endsWith(`/lyrics/${params.track}`))
+    // A trailing slash is the same song; redirecting it would land on the
+    // same address again and never settle.
+    const pathname = location.pathname.replace(/\/+$/, '')
+    if (!pathname.endsWith(`/lyrics/${params.track}`))
       throw redirect({
         to: '/lyrics/$track',
         params: { track: params.track },

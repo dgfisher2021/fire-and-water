@@ -244,7 +244,33 @@ Each song has its own accent color that tints the whole app while it is showing.
 4. Give it lyrics (below). Every sheet is a data file; nothing is typed into components.
 5. Generate the sing-along timings (below). A song missing from `src/data/timing.json` simply reads by scroll.
 6. `pnpm media:sync` to put the new (or replaced) audio on the media CDN and record its version in `src/data/media.json`; commit that file. CI fails until it is done.
-7. `python3 scripts/share-data.py` to write the song's link preview: its entry in `src/data/share.json` and `public/assets/og/<id>.jpg` (the cover over a blurred copy of itself, 1200x630). The build writes a page per song link from that file (`/lyrics/<id>`, and `/kinetic/<id>` for a film), the app itself with the song's title, description and cover in its head, so a link sent in a message shows that song; the site's own link shows Pencil and Pen. `share.test.ts` fails until a new song is listed.
+7. `python3 scripts/share-images.py` to write the picture the song's link shows: `public/assets/og/<id>.jpg` (the cover over a blurred copy of itself, 1200x630). `static-site.test.ts` fails until a new song has one.
+8. Nothing more for the text version. The build writes the song's page, its markdown file and its entries in `llms.txt`, `llms-full.txt`, `songs.json`, `sitemap.xml` and the homepage from the same data (see "Reading the site without JavaScript").
+
+## Reading the site without JavaScript
+
+The app is a single page app, so a reader that runs no JavaScript (a search crawler, a link preview, a language model fetching a page) would get an empty page. The build therefore also publishes every song as plain text, generated from the same data the app uses (`src/data/tracks.ts`, the lyric sheets, `src/data/suno-catalog.json`); nothing is copied by hand and a new song appears in all of it on the next build.
+
+| Address          | What it is                                                                                                                                                                                                                               |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/lyrics/<id>`   | The song's page: title, dedication, written date, voice, album, description, Suno style prompt, cover, audio link and the full lyrics in the HTML, each section tag a heading, plus previous, next and home links and the song's JSON-LD |
+| `/`              | An index of every song in album order, linking each page and its markdown file, with the album's JSON-LD                                                                                                                                 |
+| `/llms.txt`      | What the site is, who made it, and a link to everything below                                                                                                                                                                            |
+| `/llms-full.txt` | Every song's metadata, style prompt and lyrics in one file                                                                                                                                                                               |
+| `/songs.json`    | Every song as data, with absolute cover, audio and page URLs                                                                                                                                                                             |
+| `/songs/<id>.md` | One song as markdown: YAML front matter for the metadata, the lyrics as the body                                                                                                                                                         |
+| `/sitemap.xml`   | The homepage, every song page and every film                                                                                                                                                                                             |
+
+How it works:
+
+- `src/static-site/` is a pure module that turns the app's data into those strings (`content.ts` the songs with absolute URLs, `html.ts` the page bodies, `text.ts` the markdown, llms files, JSON and sitemap, `jsonld.ts` the schema.org data). `static-site.test.ts` checks every song has a page, a markdown file and a JSON entry, and that every lyric line is in them exactly as written.
+- The `staticSite` plugin in `vite.config.ts` loads that module with Vite's `runnerImport` (so `import.meta.glob` and the JSON imports resolve as in the app), puts the homepage index and JSON-LD into `index.html` while it is bundled, then writes `dist/lyrics/<id>/index.html` (and `kinetic/<id>` for a film) and the text files. It runs on `pnpm build` only; the dev server serves the bare shell.
+- The text sits inside `#root`, so the app replaces it when it mounts. To keep it from flashing before that, the pre-paint script in `index.html` adds a `js` class that makes it transparent; the same HTML reaches every reader and nothing is hidden from one that runs no scripts. If the app has not mounted after six seconds the class is removed and the text shows, so a failed load still leaves a readable page.
+- Lyrics are never corrected: curly quotes, section tags, stanza breaks and lines in other languages are published as the sheet has them.
+- Only songs in the app are published. A catalogue entry with no `appId` appears nowhere.
+- A style prompt the catalogue marks `styleTruncated` is published as it is on file and labelled truncated in every output; a song with no prompt on file says so.
+- Audio links point at the media CDN with the file's version when `VITE_MEDIA_BASE` is set (as in the deploy), else at the site itself.
+- Caddy (`deploy/railway/Caddyfile`) serves `.md` as `text/markdown` and `.txt` and `.json` with `charset=utf-8`, all compressed, and the service worker leaves those addresses alone.
 
 ## Lyrics
 
