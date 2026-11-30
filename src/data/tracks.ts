@@ -122,6 +122,7 @@ export const trackIdSchema = z.enum([
   'stones',
   'fate',
   'mirror',
+  'countryman',
 ])
 export type TrackId = z.infer<typeof trackIdSchema>
 
@@ -288,6 +289,7 @@ export const TRACK_ORDER: readonly TrackId[] = [
   'stones',
   'fate',
   'mirror',
+  'countryman',
 ]
 
 export const ALBUM = {
@@ -388,6 +390,8 @@ const PARTNERS: Partial<Record<TrackId, TrackId>> = {
   refusegospel: 'refuse',
   writing: 'storyofme',
   dustmash: 'dust',
+  mirror: 'countryman',
+  countryman: 'mirror',
 }
 
 export function comparePartner(id: TrackId): TrackId {
@@ -2195,6 +2199,24 @@ export const TRACKS: Record<TrackId, Track> = {
     themeColor: '#010d16',
     timing: timingFor('mirror'),
     ...lyricsFor('mirror'),
+  }),
+  countryman: trackSchema.parse({
+    id: 'countryman',
+    title: 'Man in the Mirror (Country Man)',
+    dedication: 'By Dustin',
+    written: '2026-11-30',
+    voice: 'A male tenor with a Southern drawl',
+    description:
+      'The Man in the Mirror as deep Texas country at 80 BPM: a tenor with a natural Southern drawl over resonator guitar and blues slide, low harmonica, lap steel, banjo and barroom piano, with distant thunder under it all. The same portrait in the third person, a provider, a writer, a stubborn survivor. He’s the one who walked through hell and built a home inside himself; he rose up and kept his name. Compare opens it beside the original.',
+    audioFile: 'man-in-the-mirror-country-man.mp3',
+    duration: 267,
+    art: {
+      full: 'assets/countryman.webp',
+      thumb: 'assets/countryman-512.webp',
+    },
+    themeColor: '#140801',
+    timing: timingFor('countryman'),
+    ...lyricsFor('countryman'),
   }),
 }
 

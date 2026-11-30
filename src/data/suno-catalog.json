@@ -3259,6 +3259,31 @@
           "new song 11-30-2026.zip/The Man in the Mirror - usesuno.com.m4a"
         ]
       }
+    },
+    {
+      "id": 132,
+      "title": "Man in the Mirror (Country Man)",
+      "date": "2026-11-30",
+      "weekday": "Monday",
+      "version": "v6",
+      "type": "Cover",
+      "duration": "4:27",
+      "durationSeconds": 267,
+      "style": "80 BPM deep modern Texas country, cinematic Southern country rock with dark swamp-country undertones; preserve the source melody and arrangement closely. Male tenor in a higher register with a natural Southern drawl, intimate verses opening into broad sustained chorus lines, restrained layered male harmonies. Rounded electric bass, thunderous acoustic kick, resonant floor toms, punchy snare, dark resonator guitar and blues slide, warm acoustic guitar, low harmonica with a melodic solo, selective banjo, jaw harp accents, subtle mandolin, barroom piano, Hammond organ, swamp accordion, occasional low fiddle, lap steel, deep cinematic drones and distant thunder textures. Spacious verse entrances, gradual instrumental builds into large layered choruses, instrumental call-and-response between harmonica and guitars, wide stereo mix.",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "countryman",
+      "addedToApp": true,
+      "description": "The Man in the Mirror as deep Texas country at 80 BPM: a tenor with a natural Southern drawl over resonator guitar and blues slide, low harmonica, lap steel, banjo and barroom piano, with distant thunder under it all. The same portrait in the third person, a provider, a writer, a stubborn survivor. He’s the one who walked through hell and built a home inside himself; he rose up and kept his name. Compare opens it beside the original.",
+      "files": {
+        "app": "public/man-in-the-mirror-country-man.mp3",
+        "downloads": [
+          "new song 11-30-2026.zip/Man in the Mirror (Country Man) - usesuno.com.m4a"
+        ]
+      }
     }
   ]
 }

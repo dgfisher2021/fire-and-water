@@ -560,6 +560,10 @@
   --mirror-deep: oklch(0.37 0.11 236);
   --mirror-glow: oklch(0.66 0.1 236 / 42%);
   --mirror-ink: oklch(0.22 0.04 236);
+  --countryman: oklch(0.78 0.1 62); /* tan light on the bathroom wall */
+  --countryman-deep: oklch(0.37 0.11 62);
+  --countryman-glow: oklch(0.66 0.1 62 / 42%);
+  --countryman-ink: oklch(0.22 0.04 62);
   /* Type on the bright-to-deep gradients, in every mode. */
   --track-foreground: oklch(1 0 0);
   /* Resting voice before a song is chosen. */
