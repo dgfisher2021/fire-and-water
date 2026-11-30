@@ -210,4 +210,5 @@ export const COLLECTION_OF: Record<TrackId, CollectionKey> = {
   hands: 'rising',
   stones: 'critic',
   fate: 'rising',
+  mirror: 'enough',
 }
