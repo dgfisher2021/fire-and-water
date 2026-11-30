@@ -193,12 +193,25 @@ overflowOnly`, `MotionTextMorph maxChars` (it morphs per character again from
   `meter-glow` and `tracker-sheen` utilities give its marks the glass
   treatment (no borders or outlines).
 
-- Link previews: `scripts/share-data.py` writes `src/data/share.json` and
-  `public/assets/og/<id>.jpg`; the `sharePages` plugin in `vite.config.ts`
-  writes `dist/lyrics/<id>/index.html` (and `kinetic/<id>` for a film), the
-  app shell with that song's Open Graph tags, which Caddy serves before its
-  SPA fallback (`try_files {path} {path}/index.html /index.html`); the
-  service worker ignores them. Re-run the script after adding a song.
+- The site without JavaScript: `src/static-site/` (pure, tested by
+  `static-site.test.ts`) turns the app's own data into text, and the
+  `staticSite` plugin in `vite.config.ts` loads it with Vite's
+  `runnerImport` and writes it on `pnpm build`: the homepage index and
+  album JSON-LD inside `index.html` (through `transformIndexHtml`, so the
+  service worker hashes the final page), `dist/lyrics/<id>/index.html` (and
+  `kinetic/<id>` for a film) with that song's head tags, article and
+  JSON-LD, and `llms.txt`, `llms-full.txt`, `songs.json`, `sitemap.xml` and
+  `songs/<id>.md`. Caddy serves a song page before its SPA fallback
+  (`try_files {path} {path}/index.html /index.html`); the service worker
+  ignores the pages and the text files. The text sits inside `#root` and
+  the app replaces it; `html.js .static-site` in `index.html` keeps it
+  transparent until then (never `display: none`, and it shows after six
+  seconds if the app has not mounted). A new song needs nothing for this
+  beyond `python3 scripts/share-images.py` for its preview image
+  (`public/assets/og/<id>.jpg`). Lyrics are published exactly as the sheet
+  has them; catalogue entries with no `appId` are never published; a
+  `styleTruncated` prompt is labelled truncated, never completed. There is
+  no hand-written sitemap or JSON-LD to keep in step.
 - Share a moment: `/lyrics/$track?line=<stanza>-<line>` (1-based, labels
   counted; `lib/moment.ts` parses, addresses and times it, a dash because
   the router's JSON search parsing turns `3.10` into 3.1). `LyricsReader`

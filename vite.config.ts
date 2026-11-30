@@ -1,35 +1,102 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, runnerImport, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import { VitePWA } from 'vite-plugin-pwa'
-import share from './src/data/share.json' with { type: 'json' }
 
 const SITE = 'https://music.dgfisher.com'
 const SHARE_TAGS =
   /\s*<title>[\s\S]*?<\/title>|\s*<link rel="canonical"[^>]*>|\s*<meta\s+(?:name="description"|(?:property|name)="(?:og|twitter):[^"]*")[^>]*>/g
+const ROOT_DIV = '<div id="root"></div>'
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
+/** What src/static-site/index.ts returns, as far as the plugin reads it. */
+type StaticBuild = {
+  home: { body: string; jsonLd: string }
+  songs: {
+    id: string
+    title: string
+    description: string
+    film: boolean
+    body: string
+    jsonLd: string
+  }[]
+  files: Record<string, string>
+}
+type StaticModule = {
+  buildStaticSite: (options: { site: string; mediaBase: string }) => StaticBuild
+}
+
+/** Swaps one exact piece of the page for another, and fails the build if it is not there. */
+function swap(html: string, from: string, to: string, what: string) {
+  if (!html.includes(from))
+    throw new Error(`static-site: no ${what} to replace`)
+  return html.replace(from, () => to)
+}
+
 /**
- * A page per song link, so a shared link previews that song: the app's own
- * index.html with the song's title, description and cover in its head. The
- * app boots from it as from any route (a crawler runs no JavaScript).
+ * The site as plain text for readers that run no JavaScript (crawlers, link
+ * previews, language models), from the app's own data in src/static-site:
+ * the homepage's index of songs and JSON-LD inside index.html, a page per
+ * song link with that song's head tags, article and JSON-LD, and llms.txt,
+ * llms-full.txt, songs.json, sitemap.xml and songs/<id>.md beside them.
+ * The content sits inside #root, so the app replaces it when it mounts.
  */
-function sharePages(): Plugin {
+function staticSite(): Plugin {
+  let root = process.cwd()
   let outDir = 'dist'
+  let built: StaticBuild
+  const jsonLdTag = (json: string) =>
+    `<script type="application/ld+json">${json}</script>`
   return {
-    name: 'share-pages',
+    name: 'static-site',
     apply: 'build',
     configResolved(config) {
+      root = config.root
       outDir = path.resolve(config.root, config.build.outDir)
+    },
+    // The module runner resolves import.meta.glob and the JSON imports as the app build does.
+    async buildStart() {
+      const { module } = await runnerImport<StaticModule>(
+        '/src/static-site/index.ts',
+        {
+          root,
+          configFile: false,
+          logLevel: 'error',
+          resolve: { alias: { '@': path.resolve(root, 'src') } },
+        }
+      )
+      built = module.buildStaticSite({
+        site: SITE,
+        mediaBase: process.env.VITE_MEDIA_BASE ?? '',
+      })
+    },
+    // In the bundle, not after it, so the service worker hashes the final page.
+    transformIndexHtml(html) {
+      const withBody = swap(
+        html,
+        ROOT_DIV,
+        `<div id="root">${built.home.body}</div>`,
+        'root element'
+      )
+      return swap(
+        withBody,
+        '</head>',
+        `  ${jsonLdTag(built.home.jsonLd)}\n  </head>`,
+        'head'
+      )
     },
     closeBundle() {
       const shell = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8')
       const bare = shell.replace(SHARE_TAGS, '')
-      const page = (route: string, title: string, song: (typeof share)[0]) => {
+      const page = (
+        route: string,
+        title: string,
+        song: StaticBuild['songs'][number]
+      ) => {
         const text = escapeHtml(song.description)
         const image = `${SITE}/assets/og/${song.id}.jpg`
         const head = `
@@ -47,19 +114,28 @@ function sharePages(): Plugin {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${text}" />
-    <meta name="twitter:image" content="${image}" />
-  </head>`
+    <meta name="twitter:image" content="${image}" />`
+        let html = swap(bare, '</head>', `${head}\n  </head>`, 'head')
+        html = swap(html, built.home.body, song.body, 'homepage body')
+        html = swap(
+          html,
+          jsonLdTag(built.home.jsonLd),
+          jsonLdTag(song.jsonLd),
+          'JSON-LD'
+        )
         const dir = path.join(outDir, route)
         fs.mkdirSync(dir, { recursive: true })
-        fs.writeFileSync(
-          path.join(dir, 'index.html'),
-          bare.replace(/\s*<\/head>/, head)
-        )
+        fs.writeFileSync(path.join(dir, 'index.html'), html)
       }
-      for (const song of share) {
+      for (const song of built.songs) {
         page(`/lyrics/${song.id}`, `${song.title} · Fire & Water`, song)
         if (song.film)
           page(`/kinetic/${song.id}`, `${song.title} · the kinetic film`, song)
+      }
+      for (const [file, content] of Object.entries(built.files)) {
+        const target = path.join(outDir, file)
+        fs.mkdirSync(path.dirname(target), { recursive: true })
+        fs.writeFileSync(target, content)
       }
     },
   }
@@ -74,7 +150,7 @@ export default defineConfig({
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     react(),
     tailwindcss(),
-    sharePages(),
+    staticSite(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['assets/*.webp', 'assets/*.png', 'robots.txt'],
@@ -103,12 +179,14 @@ export default defineConfig({
           '**/*-cyrillic*',
           '**/*-vietnamese*',
           '**/*-latin-ext*',
-          // The per-song share pages are for crawlers; the app shell serves people.
+          // The per-song pages are for crawlers; the app shell serves people.
           'lyrics/**',
           'kinetic/**',
           'assets/og/**',
         ],
         navigateFallback: 'index.html',
+        // The text files are documents of their own, not routes of the app.
+        navigateFallbackDenylist: [/\.(?:txt|md|json|xml)$/],
         runtimeCaching: [
           { urlPattern: /\.(m4a|mp3|mp4)(\?|$)/, handler: 'NetworkOnly' },
         ],
