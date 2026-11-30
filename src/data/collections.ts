@@ -68,7 +68,7 @@ export const COLLECTIONS = [
     cover: 'mashup',
     label: 'The Valkyrie and the Seer',
     blurb:
-      'Norse ritual in neo-folk: a guardian in the dark, a seer who opens the eye with bone, breath and stone, and Hel answering from the cold.',
+      'Norse ritual in neo-folk: a guardian in the dark, a seer who opens the eye with bone, breath and stone, Hel answering from the cold, and the keepers of the crossing, Valkyrie, Shinigami and reaper.',
   },
   {
     key: 'silicon',
@@ -205,7 +205,7 @@ export const COLLECTION_OF: Record<TrackId, CollectionKey> = {
   writing: 'siblings',
   chosen: 'rising',
   dustmash: 'ashes',
-  angels: 'ashes',
+  angels: 'norse',
   season: 'kin',
   hands: 'rising',
   stones: 'critic',
