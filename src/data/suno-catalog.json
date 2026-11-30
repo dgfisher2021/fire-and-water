@@ -3084,6 +3084,156 @@
           "new song thru 11-24-2026.zip/Chosen on Purpose - usesuno.com.m4a"
         ]
       }
+    },
+    {
+      "id": 125,
+      "title": "Dust I Become x Ashes to Stardust (Mashup)",
+      "date": "2026-11-24",
+      "weekday": "Tuesday",
+      "version": "v6",
+      "type": "Mashup",
+      "duration": "5:10",
+      "durationSeconds": 310,
+      "style": "Intimate, powerful, melancholic, and deeply heartfelt neoclassical cinematic ballad with ethereal piano, lush strings, and a minimal trance pulse, Close, breathy female vocal leads sit over felt piano, soft ambient textures, and restrained orchestral swells in the verses, then rise into a soulful, epic, beat-driven chorus with deep sub bass, rounded kick, glassy arpeggios, spacious sidechained pads, and luminous string climaxes, Production should feel highly emotional, airy, and spiritually uplifting, with a quiet-to-powerful transformation that is more cinematic than EDM, elegant, intimate, and transcendent, edm, soulful, minimal, trance",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "dustmash",
+      "addedToApp": true,
+      "description": "Dust I Become and Ashes to Stardust sung against each other, verse for verse: one voice is turned to nothing, forced to wear blame like it was the proof, ashes to ashes and dust to dust; the other answers from the far side of the climb, healing scars worn as the proof, from ashes to embers and embers to stars. A neoclassical ballad of felt piano and strings over a minimal trance pulse. Dust I become; stardust I’ve become. Compare opens it beside Dust I Become.",
+      "files": {
+        "app": "public/dust-i-become-x-ashes-to-stardust-mashup.mp3",
+        "downloads": [
+          "new song thru 11-30-2026.zip/Dust I Become x Ashes to Stardust (Mashup) x Ashes to Stardust (Mashup) - usesuno.com.m4a"
+        ]
+      }
+    },
+    {
+      "id": 126,
+      "title": "Angels of Death",
+      "date": "2026-11-25",
+      "weekday": "Wednesday",
+      "version": "v6-wild",
+      "type": "Cover",
+      "duration": "4:49",
+      "durationSeconds": 289,
+      "style": "Ultra, hypnotic mysterious, haunting, dark, ethereal Neo folk neopagan, slow processional pulse; organic spacious mix with restrained dynamics, low drone and gradual layered build; earthy commanding female lead in the user's own recorded voice, gathering into gospel call-and-response choir; sparse plucked strings, Japanese ceremonial colors, Nordic fiddle and cello, frame drum and hand percussion, then a hushed ceremonial outro.",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "angels",
+      "addedToApp": true,
+      "description": "The keepers of the crossing in one hymn: Valkyries calling the fallen from iron fields, a Shinigami waiting where the rain meets stone, a Grim Reaper with his lantern held low and no wrath in his hand. Dark neo-folk at a slow processional pulse, frame drum, Nordic fiddle and Japanese ceremonial colours gathering into a call-and-response choir. Not to bar the door or bargain for time, but to stay at our side as we cross the line.",
+      "files": {
+        "app": "public/angels-of-death.mp3",
+        "downloads": [
+          "new song thru 11-30-2026.zip/Angels of Death - usesuno.com.m4a"
+        ]
+      }
+    },
+    {
+      "id": 127,
+      "title": "Every Season",
+      "date": "2026-11-25",
+      "weekday": "Wednesday",
+      "version": "v6",
+      "type": "Cover",
+      "duration": "3:52",
+      "durationSeconds": 232,
+      "style": "Intimate neoclassical melodic,  violin strings and understated piano,  rising in the choruses, restrained drums entering only for the final chorus. Female lead vocal, warm soulful and expressive, answering with tenderness and quiet conviction. Keep the slow, spacious pulse, close natural vocal sound, raw organic mix; build gradually from hushed verses to an aching, full final chorus, then settle into a gentle outro.",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "season",
+      "addedToApp": true,
+      "description": "A love song from inside the quiet: lying still, feeling a hand beneath a heartbeat and someone counting every breath, and knowing the love around it. You never had to earn the way I reach for you. Intimate neoclassical, violin and understated piano, the drums held back until the final chorus. Snow is more than cold when you are here with me; every season finds a color in your arms.",
+      "files": {
+        "app": "public/every-season.mp3",
+        "downloads": [
+          "new song thru 11-30-2026.zip/Every Season - usesuno.com.m4a"
+        ]
+      }
+    },
+    {
+      "id": 128,
+      "title": "My Own Two Hands",
+      "date": "2026-11-27",
+      "weekday": "Friday",
+      "version": "v6",
+      "type": "Cover",
+      "duration": "4:57",
+      "durationSeconds": 297,
+      "style": "melodic, epic, bass, bounce drop",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "hands",
+      "addedToApp": true,
+      "description": "A maker’s anthem: a spark that draws new borders in the sand, a question set plain on the table, a formula that opens a door with something more inside. Melodic, epic bass with a bounce drop. Let them judge from their wooden chair; no courtroom can name his soul. What could a little creature make of forever? Infinity begins with what I make it be.",
+      "files": {
+        "app": "public/my-own-two-hands.mp3",
+        "downloads": [
+          "new song thru 11-30-2026.zip/My Own Two Hands - usesuno.com.m4a"
+        ]
+      }
+    },
+    {
+      "id": 129,
+      "title": "Crown of Stones",
+      "date": "2026-11-27",
+      "weekday": "Friday",
+      "version": "v6",
+      "type": "Cover",
+      "duration": "5:19",
+      "durationSeconds": 319,
+      "style": "Ethereal ritual trance, slow 74 BPM half-time pulse, deep rounded ceremonial bass with steady hypnotic low-end movement, spacious hand percussion and restrained frame-drum accents, breathy soulful female vocal phrases opening nearly alone, gradually layered operatic vocal textures answering her, wide suspended synth pads and delicate repeating arpeggios, long atmospheric build into a flowing cinematic final chorus, smooth transitions and organic dynamics, warm spacious reverb, clear intimate vocal, hypnotic and sacred mood, polished acoustic-electronic blend",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "stones",
+      "addedToApp": true,
+      "description": "He lets the gavel drift downstream and watches the empty chair: the little judge behind his eyes moved the far shore as he swam and called the distance proof. Ethereal ritual trance at a slow half-time pulse, a breathy voice opening nearly alone and answered by operatic layers. No borrowed crown, no measured worth: the only crown he’ll ever wear is one he builds from stones.",
+      "files": {
+        "app": "public/crown-of-stones.mp3",
+        "downloads": [
+          "new song thru 11-30-2026.zip/Crown of Stones - usesuno.com.m4a"
+        ]
+      }
+    },
+    {
+      "id": 130,
+      "title": "I Control My Fate",
+      "date": "2026-11-28",
+      "weekday": "Saturday",
+      "version": "v6",
+      "type": "Cover",
+      "duration": "4:03",
+      "durationSeconds": 243,
+      "style": "a brooding, cinematic dark-pop and indie-electro track driven by mid-tempo tribal percussion, heavy sub-bass, and smoky, contralto vocals\n\n• Core Genre: dark indie pop, cinematic alt-pop, chamber electro, brooding synth-pop\n• Vocals: smoky female contralto, detached verse vocals, soaring layered chorus, haunting vocal harmonies\n• Instrumentation & Mix: 115 bpm, booming tribal tom drums, deep analog synth bass, reverb-drenched guitar, cinematic percussion, atmospheric dark pads, wall-of-sound chorus",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "fate",
+      "addedToApp": true,
+      "description": "She used to wait for a sign in the weather, a mark in the dust, a hand on the wheel; now she takes the pieces and names what they mean. Brooding cinematic dark pop at 115 BPM, booming tribal toms and deep analog bass under a detached, smoky voice that soars in the chorus. No promise written over me, no hand that seals my name: I define my destiny, I control my fate.",
+      "files": {
+        "app": "public/i-control-my-fate.mp3",
+        "downloads": [
+          "new song thru 11-30-2026.zip/I Control My Fate - usesuno.com.m4a"
+        ]
+      }
     }
   ]
 }

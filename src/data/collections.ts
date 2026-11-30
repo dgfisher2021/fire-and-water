@@ -204,4 +204,10 @@ export const COLLECTION_OF: Record<TrackId, CollectionKey> = {
   refusegospel: 'rising',
   writing: 'siblings',
   chosen: 'rising',
+  dustmash: 'ashes',
+  angels: 'ashes',
+  season: 'kin',
+  hands: 'rising',
+  stones: 'critic',
+  fate: 'rising',
 }

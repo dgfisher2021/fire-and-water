@@ -22,6 +22,7 @@ const FAMILIES: TrackId[][] = [
   ['heavy', 'heavyrise'],
   ['refuse', 'refusegospel'],
   ['storyofme', 'writing'],
+  ['dust', 'stardust', 'dustmash'],
 ]
 
 describe('the collections', () => {

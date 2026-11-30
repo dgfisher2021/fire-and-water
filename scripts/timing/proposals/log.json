@@ -128,5 +128,83 @@
   "locked": 0,
   "median": 0.52,
   "max": 1.84
+ },
+ "dustmash": {
+  "status": "applied",
+  "date": "2026-11-30",
+  "lang": "en",
+  "transcribed": false,
+  "lines": 54,
+  "apply": 12,
+  "keep": 19,
+  "review": 23,
+  "locked": 0,
+  "median": 0.63,
+  "max": 2.03
+ },
+ "angels": {
+  "status": "applied",
+  "date": "2026-11-30",
+  "lang": "en",
+  "transcribed": false,
+  "lines": 48,
+  "apply": 23,
+  "keep": 16,
+  "review": 9,
+  "locked": 0,
+  "median": 0.46,
+  "max": 0.92
+ },
+ "season": {
+  "status": "applied",
+  "date": "2026-11-30",
+  "lang": "en",
+  "transcribed": false,
+  "lines": 37,
+  "apply": 26,
+  "keep": 11,
+  "review": 0,
+  "locked": 0,
+  "median": 0.47,
+  "max": 1.05
+ },
+ "hands": {
+  "status": "applied",
+  "date": "2026-11-30",
+  "lang": "en",
+  "transcribed": false,
+  "lines": 76,
+  "apply": 30,
+  "keep": 43,
+  "review": 3,
+  "locked": 0,
+  "median": 0.42,
+  "max": 1.51
+ },
+ "stones": {
+  "status": "applied",
+  "date": "2026-11-30",
+  "lang": "en",
+  "transcribed": false,
+  "lines": 72,
+  "apply": 24,
+  "keep": 40,
+  "review": 8,
+  "locked": 0,
+  "median": 0.32,
+  "max": 0.91
+ },
+ "fate": {
+  "status": "applied",
+  "date": "2026-11-30",
+  "lang": "en",
+  "transcribed": false,
+  "lines": 45,
+  "apply": 19,
+  "keep": 14,
+  "review": 12,
+  "locked": 0,
+  "median": 0.84,
+  "max": 1.57
  }
 }
