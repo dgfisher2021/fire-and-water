@@ -202,7 +202,7 @@ overflowOnly`, `MotionTextMorph maxChars` (it morphs per character again from
   `kinetic/<id>` for a film) with that song's head tags, article and
   JSON-LD, and `llms.txt`, `llms-full.txt`, `songs.json`, `sitemap.xml` and
   `songs/<id>.md`. Caddy serves a song page before its SPA fallback
-  (`try_files {path} {path}/index.html /index.html`); the service worker
+  (a `file` matcher trying `{path} {path}/index.html /index.html`); the service worker
   ignores the pages and the text files. The text sits inside `#root` and
   the app replaces it; `html.js .static-site` in `index.html` keeps it
   transparent until then (never `display: none`, and it shows after six
