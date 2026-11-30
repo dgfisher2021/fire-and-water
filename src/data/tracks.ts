@@ -115,6 +115,12 @@ export const trackIdSchema = z.enum([
   'refusegospel',
   'writing',
   'chosen',
+  'dustmash',
+  'angels',
+  'season',
+  'hands',
+  'stones',
+  'fate',
 ])
 export type TrackId = z.infer<typeof trackIdSchema>
 
@@ -274,6 +280,12 @@ export const TRACK_ORDER: readonly TrackId[] = [
   'refusegospel',
   'writing',
   'chosen',
+  'dustmash',
+  'angels',
+  'season',
+  'hands',
+  'stones',
+  'fate',
 ]
 
 export const ALBUM = {
@@ -373,6 +385,7 @@ const PARTNERS: Partial<Record<TrackId, TrackId>> = {
   refuse: 'refusegospel',
   refusegospel: 'refuse',
   writing: 'storyofme',
+  dustmash: 'dust',
 }
 
 export function comparePartner(id: TrackId): TrackId {
@@ -2075,6 +2088,96 @@ export const TRACKS: Record<TrackId, Track> = {
     themeColor: '#070a18',
     timing: timingFor('chosen'),
     ...lyricsFor('chosen'),
+  }),
+  dustmash: trackSchema.parse({
+    id: 'dustmash',
+    title: 'Dust I Become x Ashes to Stardust (Mashup)',
+    dedication: 'By Dustin',
+    written: '2026-11-24',
+    voice: 'Two voices, verse against verse',
+    description:
+      'Dust I Become and Ashes to Stardust sung against each other, verse for verse: one voice is turned to nothing, forced to wear blame like it was the proof, ashes to ashes and dust to dust; the other answers from the far side of the climb, healing scars worn as the proof, from ashes to embers and embers to stars. A neoclassical ballad of felt piano and strings over a minimal trance pulse. Dust I become; stardust I’ve become. Compare opens it beside Dust I Become.',
+    audioFile: 'dust-i-become-x-ashes-to-stardust-mashup.mp3',
+    duration: 310,
+    art: { full: 'assets/dustmash.webp', thumb: 'assets/dustmash-512.webp' },
+    themeColor: '#0e0815',
+    timing: timingFor('dustmash'),
+    ...lyricsFor('dustmash'),
+  }),
+  angels: trackSchema.parse({
+    id: 'angels',
+    title: 'Angels of Death',
+    dedication: 'By Dustin',
+    written: '2026-11-25',
+    voice: 'An earthy, commanding voice gathering into a choir',
+    description:
+      'The keepers of the crossing in one hymn: Valkyries calling the fallen from iron fields, a Shinigami waiting where the rain meets stone, a Grim Reaper with his lantern held low and no wrath in his hand. Dark neo-folk at a slow processional pulse, frame drum, Nordic fiddle and Japanese ceremonial colours gathering into a call-and-response choir. Not to bar the door or bargain for time, but to stay at our side as we cross the line.',
+    audioFile: 'angels-of-death.mp3',
+    duration: 289,
+    art: { full: 'assets/angels.webp', thumb: 'assets/angels-512.webp' },
+    themeColor: '#160607',
+    timing: timingFor('angels'),
+    ...lyricsFor('angels'),
+  }),
+  season: trackSchema.parse({
+    id: 'season',
+    title: 'Every Season',
+    dedication: 'By Dustin',
+    written: '2026-11-25',
+    voice: 'A warm, soulful voice over violin and piano',
+    description:
+      'A love song from inside the quiet: lying still, feeling a hand beneath a heartbeat and someone counting every breath, and knowing the love around it. You never had to earn the way I reach for you. Intimate neoclassical, violin and understated piano, the drums held back until the final chorus. Snow is more than cold when you are here with me; every season finds a color in your arms.',
+    audioFile: 'every-season.mp3',
+    duration: 232,
+    art: { full: 'assets/season.webp', thumb: 'assets/season-512.webp' },
+    themeColor: '#050e04',
+    timing: timingFor('season'),
+    ...lyricsFor('season'),
+  }),
+  hands: trackSchema.parse({
+    id: 'hands',
+    title: 'My Own Two Hands',
+    dedication: 'By Dustin',
+    written: '2026-11-27',
+    voice: 'A voice over melodic, epic bass',
+    description:
+      'A maker’s anthem: a spark that draws new borders in the sand, a question set plain on the table, a formula that opens a door with something more inside. Melodic, epic bass with a bounce drop. Let them judge from their wooden chair; no courtroom can name his soul. What could a little creature make of forever? Infinity begins with what I make it be.',
+    audioFile: 'my-own-two-hands.mp3',
+    duration: 297,
+    art: { full: 'assets/hands.webp', thumb: 'assets/hands-512.webp' },
+    themeColor: '#0b0917',
+    timing: timingFor('hands'),
+    ...lyricsFor('hands'),
+  }),
+  stones: trackSchema.parse({
+    id: 'stones',
+    title: 'Crown of Stones',
+    dedication: 'By Dustin',
+    written: '2026-11-27',
+    voice: 'A breathy, soulful voice answered by operatic layers',
+    description:
+      'He lets the gavel drift downstream and watches the empty chair: the little judge behind his eyes moved the far shore as he swam and called the distance proof. Ethereal ritual trance at a slow half-time pulse, a breathy voice opening nearly alone and answered by operatic layers. No borrowed crown, no measured worth: the only crown he’ll ever wear is one he builds from stones.',
+    audioFile: 'crown-of-stones.mp3',
+    duration: 319,
+    art: { full: 'assets/stones.webp', thumb: 'assets/stones-512.webp' },
+    themeColor: '#140801',
+    timing: timingFor('stones'),
+    ...lyricsFor('stones'),
+  }),
+  fate: trackSchema.parse({
+    id: 'fate',
+    title: 'I Control My Fate',
+    dedication: 'By Dustin',
+    written: '2026-11-28',
+    voice: 'A smoky contralto rising to layered harmonies',
+    description:
+      'She used to wait for a sign in the weather, a mark in the dust, a hand on the wheel; now she takes the pieces and names what they mean. Brooding cinematic dark pop at 115 BPM, booming tribal toms and deep analog bass under a detached, smoky voice that soars in the chorus. No promise written over me, no hand that seals my name: I define my destiny, I control my fate.',
+    audioFile: 'i-control-my-fate.mp3',
+    duration: 243,
+    art: { full: 'assets/fate.webp', thumb: 'assets/fate-512.webp' },
+    themeColor: '#150803',
+    timing: timingFor('fate'),
+    ...lyricsFor('fate'),
   }),
 }
 

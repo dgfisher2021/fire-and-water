@@ -14,5 +14,6 @@
       "^\\(((?:slow heartbeat|breathing inside the helmet|heartbeat slowing))\\)$",
       "[\\1]"
     ]
-  ]
+  ],
+  "fate": [["^\\[([^|\\]]+?)\\s*\\|[^\\]]*\\]$", "[\\1]"]]
 }

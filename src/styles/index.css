@@ -532,6 +532,30 @@
   --chosen-deep: oklch(0.37 0.13 276);
   --chosen-glow: oklch(0.66 0.12 276 / 42%);
   --chosen-ink: oklch(0.22 0.04 276);
+  --dustmash: oklch(0.78 0.14 305); /* the nebula he scatters into */
+  --dustmash-deep: oklch(0.37 0.15 305);
+  --dustmash-glow: oklch(0.66 0.14 305 / 42%);
+  --dustmash-ink: oklch(0.22 0.04 305);
+  --angels: oklch(0.78 0.14 15); /* maple red at the gate */
+  --angels-deep: oklch(0.37 0.15 15);
+  --angels-glow: oklch(0.66 0.14 15 / 42%);
+  --angels-ink: oklch(0.22 0.04 15);
+  --season: oklch(0.78 0.11 140); /* spring green in the four-season tree */
+  --season-deep: oklch(0.37 0.12 140);
+  --season-glow: oklch(0.66 0.11 140 / 42%);
+  --season-ink: oklch(0.22 0.04 140);
+  --hands: oklch(0.78 0.12 289); /* a galaxy turning between his hands */
+  --hands-deep: oklch(0.37 0.13 289);
+  --hands-glow: oklch(0.66 0.12 289 / 42%);
+  --hands-ink: oklch(0.22 0.04 289);
+  --stones: oklch(0.78 0.12 60); /* amber crystal round a rough stone */
+  --stones-deep: oklch(0.37 0.13 60);
+  --stones-glow: oklch(0.66 0.12 60 / 42%);
+  --stones-ink: oklch(0.22 0.04 60);
+  --fate: oklch(0.78 0.13 48); /* ember light on the compass */
+  --fate-deep: oklch(0.37 0.14 48);
+  --fate-glow: oklch(0.66 0.13 48 / 42%);
+  --fate-ink: oklch(0.22 0.04 48);
   /* Type on the bright-to-deep gradients, in every mode. */
   --track-foreground: oklch(1 0 0);
   /* Resting voice before a song is chosen. */
