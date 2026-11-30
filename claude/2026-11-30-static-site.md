@@ -47,35 +47,34 @@ file records the decisions and what was found on the way.
   ignores a trailing slash.
 - The hardcoded JSON-LD said 58 tracks; it is generated now (119).
 
-## Found, not fixed
+## Fixed in a second pass (same day)
 
-- `index.html`'s title, description and Open Graph text, and the PWA
-  manifest's description, still say "Three original songs".
-- A text address that does not exist (`/songs/nope.md`) gets Caddy's SPA
-  fallback: the app shell, under a markdown content type. Giving those a
-  404 needs the Caddyfile's `try_files` moved into `handle` blocks, and
-  Caddy could not be run here to test that (Docker was not running), so the
-  Caddyfile change is only the three `header` lines.
-- `vite preview` has no `{path}/index.html` rule, so locally a song page is
-  read at `/lyrics/<id>/` (with the slash); Caddy serves it at both.
-- Thirteen songs in the app have no style prompt on file at all: Water and
-  Fire, Dust I Become, Drowning but I Still Rise, Eve of the Nightsong,
-  Finally Get It?, Plot Twist, Self-Taught Developer, Then Don't, Forgot To
-  Catch Me, the two Dream, Deduce, Design mixes, When I Say No… and Ashes to
-  Stardust. Their pages say so.
+Dustin: "if your found please fix unless you litterally cant".
 
-## Truncated style prompts (56)
+- **Style prompts.** Suno's public profile listing carries every public
+  clip's full prompt. All 56 truncated prompts were completed from it. A
+  clip counted only when its prompt starts with the text on file (letters
+  and digits compared) and its title or length agrees. I Love You for You
+  differs from the log by one word and takes Suno's text. Five of the
+  thirteen missing prompts were filled: Water and Fire, Ashes to Stardust,
+  When I Say No… and the two Dream, Deduce, Design mixes (the Baroque
+  Trip-Hop Mix is the clip Suno titles plain "Dream, Deduce, Design", same
+  date and length). Two prompts are exactly 1000 characters, which looks
+  like Suno's own limit.
+- **The stale copy.** The homepage description, its Open Graph and Twitter
+  text and the PWA manifest no longer say "Three original songs".
+- **A missing text file** is a 404: `try_files` has a matcher that leaves
+  `.md`, `.txt`, `.json` and `.xml` alone. `scripts/caddy-check.sh` runs
+  the Caddy image with the deploy's Caddyfile over `dist/` and CI runs it
+  on every build, so the Caddyfile is tested before it ships.
+- **`pnpm preview`** serves `/lyrics/<id>` without the slash.
 
-Published as on file and labelled truncated. To backfill, replace `style`
-in `src/data/suno-catalog.json` and set `styleTruncated` to false.
+## Cannot be fixed from here
 
-baritone, memories, hearts, mercy, raven, beautiful, waves, devil, county,
-toomuch, better, hypnotic, name, rewrite, legend, node, binary,
-constellations, resolve, heavy, love, neofolk, ritual, refuse, kindred,
-anglais, elements, edm, boss, carry, prompt, plotlight, potential, whales,
-valkyrie, mashup, shanty, yours, breathe, ocean, loop, lament, echoes, team,
-bitter, mustang, neuro, feelfree, dopamine, firemix, wildfolk, bittercut,
-bending, operatic, prince, sleepless.
+Eight songs have no style prompt because Suno itself holds an empty one for
+them: Drowning but I Still Rise, Self-Taught Developer, Then Don't, Dust I
+Become, Plot Twist, Finally Get It?, Forgot To Catch Me and Eve of the
+Nightsong. Their pages say none is on file.
 
 ## Verification
 

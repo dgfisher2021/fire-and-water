@@ -53,7 +53,7 @@ function staticSite(): Plugin {
     `<script type="application/ld+json">${json}</script>`
   return {
     name: 'static-site',
-    apply: 'build',
+    apply: (_, env) => env.command === 'build' || Boolean(env.isPreview),
     configResolved(config) {
       root = config.root
       outDir = path.resolve(config.root, config.build.outDir)
@@ -88,6 +88,21 @@ function staticSite(): Plugin {
         `  ${jsonLdTag(built.home.jsonLd)}\n  </head>`,
         'head'
       )
+    },
+    // Caddy serves /lyrics/<id> from its directory; vite preview needs telling.
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const [pathname, query] = (req.url ?? '').split('?')
+        const page = path.join(outDir, pathname, 'index.html')
+        if (
+          pathname.length > 1 &&
+          !pathname.endsWith('/') &&
+          !path.extname(pathname) &&
+          fs.existsSync(page)
+        )
+          req.url = `${pathname}/index.html${query ? `?${query}` : ''}`
+        next()
+      })
     },
     closeBundle() {
       const shell = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8')
@@ -158,7 +173,7 @@ export default defineConfig({
         name: 'Fire & Water - Dustin & Alex',
         short_name: 'Fire & Water',
         description:
-          'Three original songs exploring the bond between a brother and sister.',
+          'Original songs by Dustin Fisher. Listen, and read the lyrics as each song plays.',
         start_url: '.',
         display: 'standalone',
         background_color: '#0a0e1a',

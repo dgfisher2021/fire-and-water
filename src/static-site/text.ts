@@ -50,6 +50,9 @@ function styleText(song: StaticSong) {
 export function llmsTxt(site: StaticSite) {
   const { options, songs } = site
   const truncated = songs.filter((s) => s.stylePromptTruncated).length
+  const truncatedNote = truncated
+    ? `${truncated} of them were cut short by the log they came from and are labelled as truncated; the missing text is not recorded anywhere. `
+    : ''
   const rows = songs.map(
     (s) =>
       `- [${s.title}](${s.urls.markdown}): ${s.dedication}, written ${s.written}. Page: ${s.urls.page}`
@@ -62,7 +65,7 @@ ${site.about}
 
 The site is a single page app, so every song is also published as plain text. Each song page at ${options.site}/lyrics/<id> carries its full text in the HTML with no JavaScript needed. Lyrics are exactly as written, including section tags in [brackets], curly quotes and lines that are not in English.
 
-Style prompts are the Suno prompts on file. ${truncated} of them were cut short by the log they came from and are labelled as truncated; the missing text is not recorded anywhere. A song with no prompt on file says so.
+Style prompts are the Suno prompts on file. ${truncatedNote}A song with no prompt on file says so.
 
 ## Everything in one place
 

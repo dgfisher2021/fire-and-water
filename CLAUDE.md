@@ -202,7 +202,7 @@ overflowOnly`, `MotionTextMorph maxChars` (it morphs per character again from
   `kinetic/<id>` for a film) with that song's head tags, article and
   JSON-LD, and `llms.txt`, `llms-full.txt`, `songs.json`, `sitemap.xml` and
   `songs/<id>.md`. Caddy serves a song page before its SPA fallback
-  (`try_files {path} {path}/index.html /index.html`); the service worker
+  (a `file` matcher trying `{path} {path}/index.html /index.html`); the service worker
   ignores the pages and the text files. The text sits inside `#root` and
   the app replaces it; `html.js .static-site` in `index.html` keeps it
   transparent until then (never `display: none`, and it shows after six
@@ -212,6 +212,10 @@ overflowOnly`, `MotionTextMorph maxChars` (it morphs per character again from
   has them; catalogue entries with no `appId` are never published; a
   `styleTruncated` prompt is labelled truncated, never completed. There is
   no hand-written sitemap or JSON-LD to keep in step.
+  `scripts/caddy-check.sh` (CI, after the build; Docker locally) serves
+  `dist/` with the deploy's Caddyfile and checks the pages, the text
+  files' types and the 404 for a missing text file: change the Caddyfile
+  only with that check passing.
 - Share a moment: `/lyrics/$track?line=<stanza>-<line>` (1-based, labels
   counted; `lib/moment.ts` parses, addresses and times it, a dash because
   the router's JSON search parsing turns `3.10` into 3.1). `LyricsReader`

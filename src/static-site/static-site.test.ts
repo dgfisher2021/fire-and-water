@@ -106,9 +106,9 @@ describe('the static site', () => {
         'style_prompt_truncated: true'
       )
     }
-    expect(built.files['llms-full.txt'].match(/^Truncated:/gm)?.length).toBe(
-      truncated.length
-    )
+    expect(
+      (built.files['llms-full.txt'].match(/^Truncated:/gm) ?? []).length
+    ).toBe(truncated.length)
   })
 
   it('counts the album from the track list in the homepage JSON-LD', () => {
