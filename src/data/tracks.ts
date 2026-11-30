@@ -121,6 +121,7 @@ export const trackIdSchema = z.enum([
   'hands',
   'stones',
   'fate',
+  'mirror',
 ])
 export type TrackId = z.infer<typeof trackIdSchema>
 
@@ -286,6 +287,7 @@ export const TRACK_ORDER: readonly TrackId[] = [
   'hands',
   'stones',
   'fate',
+  'mirror',
 ]
 
 export const ALBUM = {
@@ -2122,11 +2124,11 @@ export const TRACKS: Record<TrackId, Track> = {
   season: trackSchema.parse({
     id: 'season',
     title: 'Every Season',
-    dedication: 'By Dustin',
+    dedication: 'For Derek and Brittany',
     written: '2026-11-25',
-    voice: 'A warm, soulful voice over violin and piano',
+    voice: 'Brit’s voice, singing to Derek',
     description:
-      'A love song from inside the quiet: lying still, feeling a hand beneath a heartbeat and someone counting every breath, and knowing the love around it. You never had to earn the way I reach for you. Intimate neoclassical, violin and understated piano, the drums held back until the final chorus. Snow is more than cold when you are here with me; every season finds a color in your arms.',
+      'Brit singing to Derek, a love song from inside the quiet: lying still, feeling a hand beneath a heartbeat and someone counting every breath, and knowing the love around it. You never had to earn the way I reach for you. Intimate neoclassical, violin and understated piano, the drums held back until the final chorus. Snow is more than cold when you are here with me; every season finds a color in your arms.',
     audioFile: 'every-season.mp3',
     duration: 232,
     art: { full: 'assets/season.webp', thumb: 'assets/season-512.webp' },
@@ -2178,6 +2180,21 @@ export const TRACKS: Record<TrackId, Track> = {
     themeColor: '#150803',
     timing: timingFor('fate'),
     ...lyricsFor('fate'),
+  }),
+  mirror: trackSchema.parse({
+    id: 'mirror',
+    title: 'The Man in the Mirror',
+    dedication: 'By Dustin',
+    written: '2026-11-30',
+    voice: 'A smoky contralto, sung about him in the third person',
+    description:
+      'A portrait in the third person: a provider, a writer, a stubborn survivor who always felt like an outsider, told to stop and look a little closer at the man in the mirror, where every scar became a map. Empowering trip hop at 92 BPM, Afro-Celtic-Norse ceremonial percussion and smoky sax under a contralto that swells in the chorus. He’s the one who walked through hell and built a home inside himself; he rose up and kept his name.',
+    audioFile: 'the-man-in-the-mirror.mp3',
+    duration: 257,
+    art: { full: 'assets/mirror.webp', thumb: 'assets/mirror-512.webp' },
+    themeColor: '#010d16',
+    timing: timingFor('mirror'),
+    ...lyricsFor('mirror'),
   }),
 }
 

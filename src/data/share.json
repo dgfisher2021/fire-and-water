@@ -686,7 +686,7 @@
   {
     "id": "season",
     "title": "Every Season",
-    "description": "A love song from inside the quiet: lying still, feeling a hand beneath a heartbeat and someone counting every breath, and knowing the love around it. You never had to earn the way I reach for you. Intimate neoclassical, violin and understated piano, the drums held back until the final chorus. Snow is more than cold when you are here with me; every season finds a color in your arms.",
+    "description": "Brit singing to Derek, a love song from inside the quiet: lying still, feeling a hand beneath a heartbeat and someone counting every breath, and knowing the love around it. You never had to earn the way I reach for you. Intimate neoclassical, violin and understated piano, the drums held back until the final chorus. Snow is more than cold when you are here with me; every season finds a color in your arms.",
     "film": false
   },
   {
@@ -705,6 +705,12 @@
     "id": "fate",
     "title": "I Control My Fate",
     "description": "She used to wait for a sign in the weather, a mark in the dust, a hand on the wheel; now she takes the pieces and names what they mean. Brooding cinematic dark pop at 115 BPM, booming tribal toms and deep analog bass under a detached, smoky voice that soars in the chorus. No promise written over me, no hand that seals my name: I define my destiny, I control my fate.",
+    "film": false
+  },
+  {
+    "id": "mirror",
+    "title": "The Man in the Mirror",
+    "description": "A portrait in the third person: a provider, a writer, a stubborn survivor who always felt like an outsider, told to stop and look a little closer at the man in the mirror, where every scar became a map. Empowering trip hop at 92 BPM, Afro-Celtic-Norse ceremonial percussion and smoky sax under a contralto that swells in the chorus. He’s the one who walked through hell and built a home inside himself; he rose up and kept his name.",
     "film": false
   }
 ]

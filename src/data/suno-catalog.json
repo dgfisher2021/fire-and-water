@@ -3152,7 +3152,7 @@
       "source": "app",
       "appId": "season",
       "addedToApp": true,
-      "description": "A love song from inside the quiet: lying still, feeling a hand beneath a heartbeat and someone counting every breath, and knowing the love around it. You never had to earn the way I reach for you. Intimate neoclassical, violin and understated piano, the drums held back until the final chorus. Snow is more than cold when you are here with me; every season finds a color in your arms.",
+      "description": "Brit singing to Derek, a love song from inside the quiet: lying still, feeling a hand beneath a heartbeat and someone counting every breath, and knowing the love around it. You never had to earn the way I reach for you. Intimate neoclassical, violin and understated piano, the drums held back until the final chorus. Snow is more than cold when you are here with me; every season finds a color in your arms.",
       "files": {
         "app": "public/every-season.mp3",
         "downloads": [
@@ -3232,6 +3232,31 @@
         "app": "public/i-control-my-fate.mp3",
         "downloads": [
           "new song thru 11-30-2026.zip/I Control My Fate - usesuno.com.m4a"
+        ]
+      }
+    },
+    {
+      "id": 131,
+      "title": "The Man in the Mirror",
+      "date": "2026-11-30",
+      "weekday": "Monday",
+      "version": "v6",
+      "type": "Cover",
+      "duration": "4:17",
+      "durationSeconds": 257,
+      "style": "Empowering Trip hop, Afro-Celtic-Norse ceremonial percussion, smoky sax phrases, heavy sidechain-pumping sub bass, restrained electronic undertone, steady 92 BPM pulse, intimate dark verses swelling into empowered chorus lifts, spacious cinematic mix, smoky expressive female contralto lead, layered harmonies, powerful swelling chorus. Preserve the source melody and arrangement closely while keeping the entire lyric in third person.",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "mirror",
+      "addedToApp": true,
+      "description": "A portrait in the third person: a provider, a writer, a stubborn survivor who always felt like an outsider, told to stop and look a little closer at the man in the mirror, where every scar became a map. Empowering trip hop at 92 BPM, Afro-Celtic-Norse ceremonial percussion and smoky sax under a contralto that swells in the chorus. He’s the one who walked through hell and built a home inside himself; he rose up and kept his name.",
+      "files": {
+        "app": "public/the-man-in-the-mirror.mp3",
+        "downloads": [
+          "new song 11-30-2026.zip/The Man in the Mirror - usesuno.com.m4a"
         ]
       }
     }
