@@ -226,11 +226,11 @@
   "lang": "en",
   "transcribed": false,
   "lines": 70,
-  "apply": 42,
-  "keep": 27,
-  "review": 1,
+  "apply": 38,
+  "keep": 28,
+  "review": 4,
   "locked": 0,
-  "median": 0.51,
-  "max": 1.48
+  "median": 0.47,
+  "max": 1.19
  }
 }

@@ -2209,7 +2209,7 @@ export const TRACKS: Record<TrackId, Track> = {
     description:
       'The Man in the Mirror as deep Texas country at 80 BPM: a tenor with a natural Southern drawl over resonator guitar and blues slide, low harmonica, lap steel, banjo and barroom piano, with distant thunder under it all. The same portrait in the third person, a provider, a writer, a stubborn survivor. He’s the one who walked through hell and built a home inside himself; he rose up and kept his name. Compare opens it beside the original.',
     audioFile: 'man-in-the-mirror-country-man.mp3',
-    duration: 267,
+    duration: 263,
     art: {
       full: 'assets/countryman.webp',
       thumb: 'assets/countryman-512.webp',
