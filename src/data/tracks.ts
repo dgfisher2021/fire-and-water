@@ -123,6 +123,8 @@ export const trackIdSchema = z.enum([
   'fate',
   'mirror',
   'countryman',
+  'joy',
+  'unfinished',
 ])
 export type TrackId = z.infer<typeof trackIdSchema>
 
@@ -290,6 +292,8 @@ export const TRACK_ORDER: readonly TrackId[] = [
   'fate',
   'mirror',
   'countryman',
+  'joy',
+  'unfinished',
 ]
 
 export const ALBUM = {
@@ -2217,6 +2221,39 @@ export const TRACKS: Record<TrackId, Track> = {
     themeColor: '#140801',
     timing: timingFor('countryman'),
     ...lyricsFor('countryman'),
+  }),
+  joy: trackSchema.parse({
+    id: 'joy',
+    title: 'Joy to the Silent World',
+    dedication: 'Two carols, arranged by Dustin',
+    written: '2026-12-02',
+    voice: 'Two voices, carol against carol',
+    description:
+      'Joy to the World and Silent Night sung against each other: one voice has the bright carol, let Earth receive her King, while fields and floods, rocks, hills and plains repeat the sounding joy; the other answers with the hushed one, all is calm, all is bright, sleep in heavenly peace. Cinematic dark art-pop and ethereal trip-hop at 88 BPM, felt piano, low cello drones and heartbeat floor toms under a smoky contralto, an ending like dawn arriving without erasing the night.',
+    audioFile: 'joy-to-the-silent-world.mp3',
+    duration: 219,
+    art: { full: 'assets/joy.webp', thumb: 'assets/joy-512.webp' },
+    themeColor: '#040b18',
+    timing: timingFor('joy'),
+    ...lyricsFor('joy'),
+  }),
+  unfinished: trackSchema.parse({
+    id: 'unfinished',
+    title: 'Unfinished Light',
+    dedication: 'By Dustin',
+    written: '2026-12-02',
+    voice: 'A smoky contralto, from a near whisper to layered harmonies',
+    description:
+      'He kept a ledger of the lightning and asked the empty ceiling whether he had learned enough tonight, as if peace sat at the end of a problem solved just right. The song answers him: you are more than what you’ve measured, you can leave a thought unfinished, you don’t have to be completed. Cinematic dark art-pop and ethereal trip-hop at 88 BPM, felt piano, low cello drones and heartbeat floor toms, a bridge that falls away to the voice alone. The last chorus turns to the first person: I will change, I will remain; I am already light.',
+    audioFile: 'unfinished-light.mp3',
+    duration: 343,
+    art: {
+      full: 'assets/unfinished.webp',
+      thumb: 'assets/unfinished-512.webp',
+    },
+    themeColor: '#130900',
+    timing: timingFor('unfinished'),
+    ...lyricsFor('unfinished'),
   }),
 }
 

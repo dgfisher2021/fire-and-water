@@ -564,6 +564,14 @@
   --countryman-deep: oklch(0.37 0.11 62);
   --countryman-glow: oklch(0.66 0.1 62 / 42%);
   --countryman-ink: oklch(0.22 0.04 62);
+  --joy: oklch(0.78 0.15 257); /* watercolour ice of the snowflake */
+  --joy-deep: oklch(0.37 0.17 257);
+  --joy-glow: oklch(0.66 0.15 257 / 42%);
+  --joy-ink: oklch(0.22 0.04 257);
+  --unfinished: oklch(0.78 0.13 73); /* gold of the moon over the doorway */
+  --unfinished-deep: oklch(0.37 0.14 73);
+  --unfinished-glow: oklch(0.66 0.13 73 / 42%);
+  --unfinished-ink: oklch(0.22 0.04 73);
   /* Type on the bright-to-deep gradients, in every mode. */
   --track-foreground: oklch(1 0 0);
   /* Resting voice before a song is chosen. */

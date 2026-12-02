@@ -3284,6 +3284,56 @@
           "new song 11-30-2026.zip/Man in the Mirror (Country Man) - usesuno.com.m4a"
         ]
       }
+    },
+    {
+      "id": 133,
+      "title": "Joy to the Silent World",
+      "date": "2026-12-02",
+      "weekday": "Wednesday",
+      "version": "v6",
+      "type": "Cover",
+      "duration": "3:39",
+      "durationSeconds": 219,
+      "style": "Cinematic Dark Art-Pop, Ethereal Trip-Hop, Ritualistic Chamber Electronica, Slowly Building From Intimate Fragility Into Luminous Cathartic Release. 88 Bpm. Deep Warm Sub-Bass, Heartbeat-Like Floor Toms, Delicate Felt Piano, Low Cello Drones, Distant Granular Synth Textures, Orchestral Strings Sparse Reverb-Drenched Electric Guitar, Subtle Metallic Percussion, Swelling Analog Pads. Smoky Expressive Contralto Lead, Extremely Close And Human In Verses, Gradually Expanding Into Layered Harmonies And A Huge Emotionally Open Final Chorus. Bridge Nearly A Cappella Before A Massive Percussive Return. Dark And Nocturnal Without Feeling Hopeless; The Ending Should Feel Like Dawn Arriving Without Erasing The Night. Organic Imperfections, Breaths And Vocal Texture Preserved. Avoid Glossy Pop Production. Extremely Powerful Ending",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "joy",
+      "addedToApp": true,
+      "description": "Joy to the World and Silent Night sung against each other: one voice has the bright carol, let Earth receive her King, while fields and floods, rocks, hills and plains repeat the sounding joy; the other answers with the hushed one, all is calm, all is bright, sleep in heavenly peace. Cinematic dark art-pop and ethereal trip-hop at 88 BPM, felt piano, low cello drones and heartbeat floor toms under a smoky contralto, an ending like dawn arriving without erasing the night.",
+      "files": {
+        "app": "public/joy-to-the-silent-world.mp3",
+        "downloads": [
+          "new songs 12-2-2026.zip/Joy to the Silent World - usesuno.com.m4a"
+        ]
+      }
+    },
+    {
+      "id": 134,
+      "title": "Unfinished Light",
+      "date": "2026-12-02",
+      "weekday": "Wednesday",
+      "version": "v6",
+      "type": "Cover",
+      "duration": "5:43",
+      "durationSeconds": 343,
+      "style": "Cinematic Dark Art-Pop, Ethereal Trip-Hop, Ritualistic Chamber Electronica, Slowly Building From Intimate Fragility Into Luminous Cathartic Release. 88 BPM. Deep Warm Sub-Bass, Heartbeat-Like Floor Toms, Delicate Felt Piano, Low Cello Drones, Distant Granular Synth Textures, orchestral strings Sparse Reverb-Drenched Electric Guitar, Subtle Metallic Percussion, Swelling Analog Pads. Smoky Expressive Contralto Lead, Extremely Close And Human In Verses, Gradually Expanding Into Layered Harmonies And A Huge Emotionally Open Final Chorus. Bridge Nearly A Cappella Before A Massive Percussive Return. Dark And Nocturnal Without Feeling Hopeless; The Ending Should Feel Like Dawn Arriving Without Erasing The Night. Organic Imperfections, Breaths And Vocal Texture Preserved. Avoid Glossy Pop Production. Extremely powerful ending",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "unfinished",
+      "addedToApp": true,
+      "description": "He kept a ledger of the lightning and asked the empty ceiling whether he had learned enough tonight, as if peace sat at the end of a problem solved just right. The song answers him: you are more than what you’ve measured, you can leave a thought unfinished, you don’t have to be completed. Cinematic dark art-pop and ethereal trip-hop at 88 BPM, felt piano, low cello drones and heartbeat floor toms, a bridge that falls away to the voice alone. The last chorus turns to the first person: I will change, I will remain; I am already light.",
+      "files": {
+        "app": "public/unfinished-light.mp3",
+        "downloads": [
+          "new songs 12-2-2026.zip/Unfinished Light - usesuno.com.m4a"
+        ]
+      }
     }
   ]
 }
