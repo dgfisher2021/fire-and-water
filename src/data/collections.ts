@@ -212,4 +212,6 @@ export const COLLECTION_OF: Record<TrackId, CollectionKey> = {
   fate: 'rising',
   mirror: 'enough',
   countryman: 'enough',
+  joy: 'rising',
+  unfinished: 'critic',
 }

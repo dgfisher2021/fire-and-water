@@ -232,5 +232,31 @@
   "locked": 0,
   "median": 0.47,
   "max": 1.19
+ },
+ "joy": {
+  "status": "applied",
+  "date": "2026-12-02",
+  "lang": "en",
+  "transcribed": false,
+  "lines": 21,
+  "apply": 11,
+  "keep": 6,
+  "review": 4,
+  "locked": 0,
+  "median": 0.67,
+  "max": 38.29
+ },
+ "unfinished": {
+  "status": "applied",
+  "date": "2026-12-02",
+  "lang": "en",
+  "transcribed": false,
+  "lines": 109,
+  "apply": 59,
+  "keep": 49,
+  "review": 1,
+  "locked": 0,
+  "median": 0.41,
+  "max": 1.27
  }
 }

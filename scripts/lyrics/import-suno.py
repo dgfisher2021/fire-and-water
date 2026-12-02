@@ -57,7 +57,7 @@ def match_song(sheet_slug, songs):
 
 SEPARATOR = re.compile(r"^[\s·•*\-_=~]+$")
 # A section label that opens a stanza even with no blank line before it.
-SECTION = re.compile(r"^\[(intro|verse|pre-chorus|chorus|post-chorus|bridge|hook|refrain|final|breakdown|quiet breakdown|outro)\b", re.I)
+SECTION = re.compile(r"^\[(intro|verse|pre-chorus|chorus|post-chorus|bridge|hook|refrain|final|breakdown|quiet breakdown|instrumental|outro)\b", re.I)
 
 
 def typeset(line):
