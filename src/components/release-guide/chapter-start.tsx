@@ -20,7 +20,8 @@ const PLAN_OPTIONS = GUIDE.plans.map(({ id, name }) => ({
   value: id,
   label: name,
 }))
-const PREMIER = GUIDE.plans[1]
+/** The plan the account is on. */
+const YOURS = GUIDE.plans.find((p) => p.id === GUIDE.plan) ?? GUIDE.plans[0]
 
 const TILES = [
   {
@@ -32,8 +33,8 @@ const TILES = [
   },
   {
     label: 'Downloads a month',
-    value: `${GUIDE.plans[0].downloads} or ${PREMIER.downloads}`,
-    hint: 'Pro or Premier',
+    value: String(YOURS.downloads),
+    hint: `on ${YOURS.name}, your plan`,
     icon: Download,
     tint: 'text-chart-4',
   },
@@ -55,8 +56,8 @@ const TILES = [
 
 /** The answer, the four numbers that shape it, the cost, and what to settle first. */
 export function ChapterStart() {
-  const [planId, setPlanId] = useState<PlanId>(PREMIER.id)
-  const plan = GUIDE.plans.find((p) => p.id === planId) ?? PREMIER
+  const [planId, setPlanId] = useState<PlanId>(YOURS.id)
+  const plan = GUIDE.plans.find((p) => p.id === planId) ?? YOURS
   const months = monthsToDownload(plan.downloads)
 
   return (
@@ -92,7 +93,7 @@ export function ChapterStart() {
         marker='01'
         tag='Your library'
         title='How long the downloads take'
-        description='Each song you release uses one download from Suno’s monthly cap.'
+        description={`You are on ${YOURS.name}: ${YOURS.downloads} downloads a month, and each song you release uses one. The other plans are here to compare.`}
       >
         <SegmentedControl
           aria-label='Suno plan'
