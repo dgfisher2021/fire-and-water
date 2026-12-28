@@ -77,6 +77,8 @@ export function ReleaseGuideScreen() {
       <div className='flex flex-col gap-5 px-4 pt-1 pb-6'>
         <SegmentedControl
           aria-label='Chapter'
+          // The shell's 44px touch targets: the labels centre in the thumb.
+          height={44}
           options={TABS}
           value={tab}
           onChange={(value) =>
