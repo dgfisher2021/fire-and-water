@@ -11,16 +11,22 @@ the app knows, and write it back:
   files.downloads     every "zip/member" in downloads/ (and any --zips given)
                       whose file stem is the song's title slug; a repeated
                       title lists the same candidates on each version
+  sunoId              the song's id on Suno (suno.com/song/<id>), filled by
+                      --suno-ids from the public profile and kept on a rerun
   source: "app"       appended entries for album songs the log never showed
                       (ids continue after the log's), carrying the data the
                       app has
 
 --dates also writes the library's creation dates into tracks.ts as `written`
 for matched songs, except HAND_DATED (the March songs, dated by hand).
+--suno-ids reads the public profile (the website's own endpoint, not a
+documented API: run it at a song drop, never from the app) and gives each
+album song the id of the one public song with its title, its length and its
+style prompt; SUNO_IDS settles the songs renamed on Suno since.
 --copy-to DIR writes a copy of the JSON as song-library-metadata.json there,
 beside the downloads.
 
-usage: python3 scripts/suno-catalog.py [--dates] [--copy-to DIR] [--zips DIR ...]
+usage: python3 scripts/suno-catalog.py [--dates] [--suno-ids] [--copy-to DIR] [--zips DIR ...]
 """
 
 import argparse
@@ -30,6 +36,7 @@ import pathlib
 import re
 import shutil
 import unicodedata
+import urllib.request
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -65,8 +72,26 @@ HAND_DATED = {"baritone", "fire", "water"}
 # A title match needs the lengths to agree this closely (seconds).
 DURATION_SLACK = 5
 
+SUNO_PROFILE = "https://studio-api.prod.suno.com/api/profiles/dustin_graham_fisher?page={page}&playlists_sort_by=upvote_count&clips_sort_by=created_at"
+# A Suno id needs the title, the length this closely (seconds) and the style's words to agree.
+SUNO_SLACK = 2
+STYLE_OVERLAP = 0.5
+# Album id -> Suno id where the title on Suno differs from the album's: the
+# French L'espoir ("est à Moi") and the mixes Suno titles like their
+# originals, without "Mashup" or with it doubled. The first Dream, Deduce,
+# Design has no public song (its title now belongs to a December remake in
+# another style), so it stays without an id.
+SUNO_IDS = {
+    "espoir": "1e50a0fb-194e-4338-94c3-d0d461b09dab",
+    "dreamtwo": "07fdc5a6-400c-4ff2-95a9-431fd0c609a3",
+    "refusegospel": "1fe2e234-d758-463d-8ff6-e4fcbcde2dda",
+    "dustmash": "56fb0eac-5e8f-4294-a1cb-a50df5a4d2a8",
+    "joy": "061e1165-e378-41ee-a5b1-daf67174b212",
+}
+
 
 def norm(text):
+    text = re.sub(r"[’']", "", text)
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", " ", text.replace("&", " and ")).strip()
 
@@ -121,6 +146,48 @@ def match(songs, tracks):
     return mapping
 
 
+def suno_clips():
+    """Every public song on the profile, a page at a time."""
+    clips, page = [], 1
+    while True:
+        req = urllib.request.Request(SUNO_PROFILE.format(page=page), headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as res:
+            data = json.load(res)
+        clips += data["clips"]
+        if not data["clips"] or len(clips) >= data["num_total_clips"]:
+            return clips
+        page += 1
+
+
+def suno_ids(songs, clips):
+    """album id -> Suno id, and the album ids left without one."""
+    known = {c["id"] for c in clips}
+    ids = {app_id: i for app_id, i in SUNO_IDS.items() if i in known}
+    by_title = {}
+    for c in clips:
+        if c["id"] not in ids.values():
+            by_title.setdefault(norm(c["title"]), []).append(c)
+    unmatched = [app_id for app_id in SUNO_IDS if app_id not in ids]
+    for s in songs:
+        app_id = s["appId"]
+        if not app_id or app_id in SUNO_IDS:
+            continue
+        words = set(norm(s.get("style") or "").split())
+        cands = []
+        for c in by_title.get(norm(s["title"]), []):
+            meta = c["metadata"]
+            theirs = set(norm(meta.get("tags") or "").split())
+            close = abs(float(meta.get("duration") or 0) - s["durationSeconds"]) <= SUNO_SLACK
+            alike = not words or not theirs or len(words & theirs) / len(words | theirs) >= STYLE_OVERLAP
+            if close and alike:
+                cands.append(c["id"])
+        if len(cands) == 1:
+            ids[app_id] = cands[0]
+        else:
+            unmatched.append(app_id)
+    return ids, unmatched
+
+
 def zip_index(dirs):
     """title slug -> ["zip/member", ...] over every audio member of every zip."""
     index = {}
@@ -143,6 +210,7 @@ def weekday(date):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--dates", action="store_true", help="write the library dates into tracks.ts")
+    ap.add_argument("--suno-ids", action="store_true", help="fill sunoId from the public Suno profile")
     ap.add_argument("--copy-to", type=pathlib.Path, help="also write song-library-metadata.json here")
     ap.add_argument("--zips", nargs="*", type=pathlib.Path, default=[], help="more folders of zips to index")
     args = ap.parse_args()
@@ -151,7 +219,7 @@ def main():
     library = [s for s in data["songs"] if s.get("source") != "app"]
     # What a hand edit added to an app entry (a style read off the song page) survives a rerun.
     kept = {
-        s["appId"]: {k: s[k] for k in ("version", "type", "style", "styleTruncated", "tag") if s.get(k)}
+        s["appId"]: {k: s[k] for k in ("version", "type", "style", "styleTruncated", "tag", "sunoId") if s.get(k)}
         for s in data["songs"]
         if s.get("source") == "app"
     }
@@ -169,7 +237,15 @@ def main():
             for m in members
         ]
 
-    def files(app_id, title):
+    # With no zips to read (downloads/ lives on one machine), the list on file stands.
+    on_file = {s["appId"] or s["id"]: s["files"]["downloads"] for s in data["songs"] if s.get("files")}
+
+    def files(app_id, title, key):
+        if not index:
+            return {
+                "app": f"public/{tracks[app_id]['audio']}" if app_id else None,
+                "downloads": on_file.get(key, []),
+            }
         downloads = index.get(slug(title), [])
         if not downloads and app_id:
             downloads = index.get(slug(pathlib.PurePosixPath(tracks[app_id]["audio"]).stem), [])
@@ -185,7 +261,8 @@ def main():
         s["appId"] = app_id
         s["addedToApp"] = app_id is not None
         s["description"] = tracks[app_id]["description"] if app_id else None
-        s["files"] = files(app_id, s["title"])
+        s["files"] = files(app_id, s["title"], app_id or s["id"])
+        s["sunoId"] = s.get("sunoId") if app_id else None
 
     next_id = max(s["id"] for s in library) + 1
     extra = []
@@ -211,13 +288,22 @@ def main():
                 "appId": app_id,
                 "addedToApp": True,
                 "description": t["description"],
-                "files": files(app_id, t["title"]),
+                "files": files(app_id, t["title"], app_id),
+                "sunoId": None,
             }
             | kept.get(app_id, {})
         )
         next_id += 1
 
     data["songs"] = library + extra
+    if args.suno_ids:
+        ids, unmatched = suno_ids(data["songs"], suno_clips())
+        for s in data["songs"]:
+            if s["appId"] in ids:
+                s["sunoId"] = ids[s["appId"]]
+        print(f"{len(ids)} album songs matched to a Suno song")
+        for app_id in unmatched:
+            print(f"   ? {app_id}: no single Suno song has its title, length and style (add it to SUNO_IDS)")
     text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     CATALOG.write_text(text, encoding="utf-8")
     in_app = sum(1 for s in library if s["addedToApp"])

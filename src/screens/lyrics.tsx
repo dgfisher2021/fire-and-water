@@ -37,6 +37,7 @@ import {
 } from '@dust-ui/ui'
 import sizes from '@/data/audio-sizes.json'
 import { hookFor } from '@/data/hooks'
+import { sunoSongUrl } from '@/data/suno-link'
 import {
   ALBUM,
   TRACKS,
@@ -256,6 +257,7 @@ export function LyricsScreen() {
       })
     : null
   const driveLink = t.driveLink
+  const sunoLink = sunoSongUrl(track)
   const more: SheetActionAction[] = [
     ...(KINETIC_SONGS[track]
       ? [
@@ -285,6 +287,14 @@ export function LyricsScreen() {
           {
             label: 'Open in Google Drive',
             onClick: () => window.open(driveLink, '_blank', 'noopener'),
+          },
+        ]
+      : []),
+    ...(sunoLink
+      ? [
+          {
+            label: 'Open on Suno',
+            onClick: () => window.open(sunoLink, '_blank', 'noopener'),
           },
         ]
       : []),

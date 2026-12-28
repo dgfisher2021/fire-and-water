@@ -3,6 +3,7 @@ import audioSizes from '@/data/audio-sizes.json'
 import { COLLECTIONS, COLLECTION_OF } from '@/data/collections'
 import mediaVersions from '@/data/media.json'
 import catalog from '@/data/suno-catalog.json'
+import { sunoSongUrl } from '@/data/suno-link'
 import { ALBUM, TRACKS, TRACK_ORDER, type TrackId } from '@/data/tracks'
 
 /** Where the build is published; the media base is empty when songs ship with the site. */
@@ -27,7 +28,13 @@ export type StaticSong = {
   sunoModel: string | null
   art: { full: string; thumb: string; preview: string }
   audio: { url: string; file: string; type: string; bytes: number | null }
-  urls: { page: string; markdown: string; film: string | null }
+  /** `suno` is the song's own page on Suno, null when it has no public song there. */
+  urls: {
+    page: string
+    markdown: string
+    film: string | null
+    suno: string | null
+  }
   lyricsSource: 'sheet' | 'transcribed'
   /** Stanzas of lines exactly as the sheet has them; a [bracketed] line is a section tag. */
   lyrics: string[][]
@@ -104,6 +111,7 @@ export function staticSite(options: SiteOptions): StaticSite {
         page: `${site}/lyrics/${id}`,
         markdown: `${site}/songs/${id}.md`,
         film: id in KINETIC_SONGS ? `${site}/kinetic/${id}` : null,
+        suno: sunoSongUrl(id) ?? null,
       },
       lyricsSource: t.lyricsSource,
       lyrics: t.lyrics,
