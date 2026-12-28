@@ -183,6 +183,18 @@ overflowOnly`, `MotionTextMorph maxChars` (it morphs per character again from
   (`asOf`, a refresh note at the top, a consistency test). A tapped style
   opens `StyleSongsSheet`: the album songs whose Suno style names it
   (`songsInStyle` in `data/suno-style.ts`).
+- `src/screens/release-guide.tsx` the release guide at `/release` (no tab
+  and no link from More: reached by URL; `?tab=spotify|youtube|rights`,
+  the first chapter stays out of the URL). Research into putting the Suno
+  songs on Spotify and YouTube, in four chapters from
+  `src/components/release-guide/` on the profile's `InsightPanel`, with the
+  kit's `Steps`, `Alert`, `DataRows`, `KpiCard`, `SegmentedControl` and
+  the blocks' `CitationSources` and `InlineCitation`. Every word and figure
+  comes from `src/data/release-guide.ts` (`asOf`, each finding marked
+  verified, one source or unconfirmed, and cited; the library counts are
+  read from `suno-catalog.json`); a test checks every listed source is
+  cited. Prices and platform rules there go stale: re-research, then bump
+  `asOf`. Not in the static site or the sitemap.
 - `src/styles/index.css` the token contract, the three presets, the brand
   default (light paper / dark navy, scoped `:root:not([data-theme])`),
   the voice tokens (`--fire`, `--water`, one set per song, named by the

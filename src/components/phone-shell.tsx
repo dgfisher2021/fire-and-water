@@ -60,13 +60,15 @@ function useShellNav(): Omit<NavBottomProps, 'fixed'> {
   // Pauses the target while it plays, else plays it (switching from any other).
   const { target, playing } = useNavTarget()
 
-  // The tap-to-time tool lives with the lyrics; Settings and the profile with More.
+  // The tap-to-time tool lives with the lyrics; Settings, the profile and the release guide with More.
   const active =
     pathname.startsWith('/lyrics') || pathname.startsWith('/time')
       ? 'lyrics'
       : pathname.startsWith('/albums')
         ? 'albums'
-        : ['/more', '/settings', '/profile'].some((p) => pathname.startsWith(p))
+        : ['/more', '/settings', '/profile', '/release'].some((p) =>
+              pathname.startsWith(p)
+            )
           ? 'more'
           : 'songs'
 
