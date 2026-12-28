@@ -30,6 +30,7 @@ function frontMatter(song: StaticSong) {
     ['audio', song.audio.url],
     ['page', song.urls.page],
     ['film', song.urls.film],
+    ['suno', song.urls.suno],
   ]
   return fields.map(([key, value]) => `${key}: ${yaml(value)}`).join('\n')
 }
@@ -96,6 +97,7 @@ export function llmsFullTxt(site: StaticSite) {
       `Length: ${clock(s.durationSeconds)}`,
       `Page: ${s.urls.page}`,
       `Markdown: ${s.urls.markdown}`,
+      ...(s.urls.suno ? [`Suno: ${s.urls.suno}`] : []),
       `Cover: ${s.art.full}`,
       `Audio: ${s.audio.url}`,
       '',

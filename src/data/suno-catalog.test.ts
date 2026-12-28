@@ -54,4 +54,16 @@ describe('the Suno catalogue', () => {
       expect(Math.abs(s.durationSeconds - t.duration), s.title).toBeLessThan(6)
     }
   })
+
+  it('gives album songs only a Suno id, each a uuid of its own', () => {
+    const ids = songs.flatMap((s) => (s.sunoId ? [s.sunoId] : []))
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const s of songs) {
+      if (s.appId === null) expect(s.sunoId, s.title).toBeNull()
+      else if (s.sunoId !== null)
+        expect(s.sunoId, s.title).toMatch(
+          /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
+        )
+    }
+  })
 })

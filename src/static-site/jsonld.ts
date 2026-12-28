@@ -56,6 +56,7 @@ export function songJsonLd(site: StaticSite, song: StaticSong) {
       url: `${site.options.site}/`,
     },
     audio: audio(song),
+    ...(song.urls.suno && { sameAs: song.urls.suno }),
     recordingOf: {
       '@type': 'MusicComposition',
       name: song.title,

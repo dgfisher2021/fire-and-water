@@ -18,7 +18,7 @@ const json = JSON.parse(built.files['songs.json']) as {
     stylePromptTruncated: boolean
     art: { full: string }
     audio: { url: string }
-    urls: { page: string; markdown: string }
+    urls: { page: string; markdown: string; suno: string | null }
   }[]
 }
 const previews = Object.keys(import.meta.glob('../../public/assets/og/*.jpg'))
@@ -52,6 +52,28 @@ describe('the static site', () => {
       }
       expect(markdown, id).toContain(
         lyrics.map((stanza) => stanza.join('\n')).join('\n\n')
+      )
+    }
+  })
+
+  it('links a song to its own page on Suno wherever it has one', () => {
+    const linked = json.songs.filter((s) => s.urls.suno)
+    expect(linked.length).toBeGreaterThan(100)
+    for (const song of json.songs) {
+      const body = pages.get(song.id as (typeof TRACK_ORDER)[number])?.body
+      const markdown = built.files[`songs/${song.id}.md`]
+      if (!song.urls.suno) {
+        expect(body, song.id).not.toContain('suno.com/song/')
+        expect(markdown, song.id).toContain('suno: null')
+        continue
+      }
+      expect(song.urls.suno).toMatch(
+        /^https:\/\/suno\.com\/song\/[0-9a-f-]{36}$/
+      )
+      expect(body, song.id).toContain(`href="${song.urls.suno}"`)
+      expect(markdown, song.id).toContain(`suno: "${song.urls.suno}"`)
+      expect(built.files['llms-full.txt'], song.id).toContain(
+        `Suno: ${song.urls.suno}`
       )
     }
   })

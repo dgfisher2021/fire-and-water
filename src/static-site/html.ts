@@ -62,6 +62,7 @@ export function songArticle(site: StaticSite, song: StaticSong) {
     `<li>${link(song.urls.markdown, 'This song as markdown')}</li>`,
     song.urls.film &&
       `<li>${link(song.urls.film, 'The kinetic lyric film')}</li>`,
+    song.urls.suno && `<li>${link(song.urls.suno, 'This song on Suno')}</li>`,
   ].filter(Boolean)
   return `<article class="static-site" data-static="song" lang="${song.lang}">
 <header>

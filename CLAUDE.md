@@ -113,7 +113,13 @@ classes unstyled (the shell's backdrop went to zero height without blocks).
   `addedToApp`, the album description and file locations, plus `source:
 "app"` entries for album songs the log missed; `suno-catalog.test.ts`
   checks it against `TRACK_ORDER`. Re-run the script (with `--dates` for
-  `written`) after adding a song. The download zips live in the ignored
+  `written`) after adding a song. `--suno-ids` fills each album song's
+  `sunoId` from the public Suno profile (the website's own endpoint, not a
+  documented API: a song-drop step, never called from the app), matching
+  on title, length and style prompt, with `SUNO_IDS` for songs titled
+  differently there; `data/suno-link.ts` turns it into `sunoSongUrl`, which
+  Now Playing's "…" menu ("Open on Suno") and the static pages
+  (`urls.suno`) read. A song with no public Suno song has no link. The download zips live in the ignored
   `downloads/` folder:
   `scripts/lyrics/import-suno.py` reads sheets from them (`--only=id,id`
   with `--force` replaces a few; re-run `scripts/timing/align.py` for those
