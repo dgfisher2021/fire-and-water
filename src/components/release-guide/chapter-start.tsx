@@ -96,6 +96,8 @@ export function ChapterStart() {
       >
         <SegmentedControl
           aria-label='Suno plan'
+          // The shell's 44px touch targets: the labels centre in the thumb.
+          height={44}
           options={PLAN_OPTIONS}
           value={planId}
           onChange={(value) => setPlanId(value as PlanId)}
