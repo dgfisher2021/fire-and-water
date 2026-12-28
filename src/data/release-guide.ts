@@ -203,6 +203,9 @@ export const GUIDE = {
   pick: { name: 'DistroKid Musician Plus', yearly: 44.99 },
   streamThreshold: 1000,
 
+  /** The plan the account is on (told by Dustin, 2026-12-28). */
+  plan: 'premier',
+
   plans: [
     { id: 'pro', name: 'Pro', monthly: 10, yearly: 96, downloads: 20 },
     { id: 'premier', name: 'Premier', monthly: 30, yearly: 288, downloads: 60 },
@@ -216,10 +219,6 @@ export const GUIDE = {
   ] satisfies readonly SunoPlan[],
 
   open: [
-    {
-      title: 'Which Suno plan are you on?',
-      body: 'Suno has no plan called Premium. Pro allows 20 downloads a month and Premier 60, so the plan sets how fast you can release.',
-    },
     {
       title: 'Songs downloaded before 3 September',
       body: 'The new terms tie commercial rights to a download made while paying. They do not clearly say whether earlier downloads count, so a fresh download is the safe reading.',
@@ -243,7 +242,7 @@ export const GUIDE = {
       label: 'Suno Premier',
       value: '$288',
       unit: 'a year',
-      note: 'already paying; Pro is $96',
+      note: 'your plan, already paid; $30 if billed monthly',
     },
     {
       label: 'DistroKid Musician Plus',
