@@ -242,6 +242,21 @@ Each song has its own accent color that tints the whole app while it is showing.
 - Print-friendly lyrics
 - Installable PWA that works offline (app shell, artwork and fonts cached; audio streams)
 
+## Release guide
+
+`/release` is a private working page, not a tab: research into putting
+these songs on Spotify and YouTube (Suno's download and commercial-use
+rules, which distributors take Suno songs and what they cost, YouTube's
+AI rules, copyright and royalties). Four chapters behind a segmented
+control (`?tab=spotify`, `youtube` or `rights`), each finding marked
+verified, one source or unconfirmed and numbered to the sources at the
+foot. It is reached by URL only and is left out of the static pages and
+the sitemap.
+
+The content is `src/data/release-guide.ts`, researched on its `asOf`
+date. Suno's terms, distributor prices and YouTube's policy all change:
+check the sources again before acting, update the file and bump `asOf`.
+
 ## Adding a song
 
 1. Drop the audio in `public/` and the cover art in `public/assets/` as `<id>.webp` (longest side 1024) plus `<id>-512.webp` (square thumbnail). Suno embeds the cover in the MP3: `ffmpeg -i song.mp3 -an -c:v copy cover.jpg`, then convert with Pillow or `cwebp -q 80`. Run `python3 scripts/audio-sizes.py` so the Downloads list knows the file size and `python3 scripts/audio-envelope.py` for the waveform the player scrubs by.

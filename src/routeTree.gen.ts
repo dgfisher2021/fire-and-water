@@ -14,6 +14,7 @@ import { Route as AlbumsRouteImport } from './routes/albums'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as MoreRouteImport } from './routes/more'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ReleaseRouteImport } from './routes/release'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as KineticTrackRouteImport } from './routes/kinetic.$track'
@@ -43,6 +44,11 @@ const MoreRoute = MoreRouteImport.update({
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReleaseRoute = ReleaseRouteImport.update({
+  id: '/release',
+  path: '/release',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/compare': typeof CompareRoute
   '/more': typeof MoreRoute
   '/profile': typeof ProfileRoute
+  '/release': typeof ReleaseRoute
   '/settings': typeof SettingsRoute
   '/story': typeof StoryRoute
   '/kinetic/$track': typeof KineticTrackRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/compare': typeof CompareRoute
   '/more': typeof MoreRoute
   '/profile': typeof ProfileRoute
+  '/release': typeof ReleaseRoute
   '/settings': typeof SettingsRoute
   '/story': typeof StoryRoute
   '/kinetic/$track': typeof KineticTrackRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/compare': typeof CompareRoute
   '/more': typeof MoreRoute
   '/profile': typeof ProfileRoute
+  '/release': typeof ReleaseRoute
   '/settings': typeof SettingsRoute
   '/story': typeof StoryRoute
   '/kinetic/$track': typeof KineticTrackRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/compare'
     | '/more'
     | '/profile'
+    | '/release'
     | '/settings'
     | '/story'
     | '/kinetic/$track'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/compare'
     | '/more'
     | '/profile'
+    | '/release'
     | '/settings'
     | '/story'
     | '/kinetic/$track'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/compare'
     | '/more'
     | '/profile'
+    | '/release'
     | '/settings'
     | '/story'
     | '/kinetic/$track'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   CompareRoute: typeof CompareRoute
   MoreRoute: typeof MoreRoute
   ProfileRoute: typeof ProfileRoute
+  ReleaseRoute: typeof ReleaseRoute
   SettingsRoute: typeof SettingsRoute
   StoryRoute: typeof StoryRoute
   KineticTrackRoute: typeof KineticTrackRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/release': {
+      id: '/release'
+      path: '/release'
+      fullPath: '/release'
+      preLoaderRoute: typeof ReleaseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompareRoute: CompareRoute,
   MoreRoute: MoreRoute,
   ProfileRoute: ProfileRoute,
+  ReleaseRoute: ReleaseRoute,
   SettingsRoute: SettingsRoute,
   StoryRoute: StoryRoute,
   KineticTrackRoute: KineticTrackRoute,
