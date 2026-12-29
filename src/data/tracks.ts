@@ -149,6 +149,7 @@ export const trackIdSchema = z.enum([
   'twosons',
   'eye',
   'rsd',
+  'stolen',
 ])
 export type TrackId = z.infer<typeof trackIdSchema>
 
@@ -342,6 +343,7 @@ export const TRACK_ORDER: readonly TrackId[] = [
   'twosons',
   'eye',
   'rsd',
+  'stolen',
 ]
 
 export const ALBUM = {
@@ -2688,6 +2690,22 @@ export const TRACKS: Record<TrackId, Track> = {
     themeColor: '#060a18',
     timing: timingFor('rsd'),
     ...lyricsFor('rsd'),
+  }),
+  stolen: trackSchema.parse({
+    id: 'stolen',
+    title: 'I’ve Stolen Your Voice',
+    dedication: 'For Brittney, from Dustin',
+    written: '2026-12-29',
+    voice:
+      'A smoky, soulful female lead, sly in the verses and commanding in the choruses, with spoken asides',
+    description:
+      'A villain song for a friend’s voice. She sang one little line, one delicious note, and now a thousand songs run on the sample: I’ve stolen your voice, and the best part, darling? You said it was fine. A dark baroque waltz with felt piano, shadowy organ, low strings and wicked asides, until the bridge gives the game away: the voice was always yours, the words came from my heart, and every song still carries your embrace. That was disgustingly sentimental. Where were we? Don’t worry, Brit, you can still use it. I’m not a monster. I’m a songwriter.',
+    audioFile: 'ive-stolen-your-voice.mp3',
+    duration: 320,
+    art: { full: 'assets/stolen.webp', thumb: 'assets/stolen-512.webp' },
+    themeColor: '#090d02',
+    timing: timingFor('stolen'),
+    ...lyricsFor('stolen'),
   }),
 }
 

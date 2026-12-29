@@ -4044,6 +4044,30 @@
         "downloads": []
       },
       "sunoId": "3b9f36f7-a634-49c7-a32f-7b200f887575"
+    },
+    {
+      "id": 159,
+      "title": "I’ve Stolen Your Voice",
+      "date": "2026-12-29",
+      "weekday": "Tuesday",
+      "version": "v6.1",
+      "type": "Cover",
+      "duration": "5:20",
+      "durationSeconds": 320,
+      "style": "Dark villain theme song Baroque dark pop with dream-pop haze and indie-pop restraint, darker theatrical villain-song atmosphere. Keep the existing dramatic waltz sway and half-time pulse, but recast it with close felt piano, shadowy organ, low cello and viola figures, restrained brass accents, soft hazy synth pads, and a deep, measured kick. Let verses stay intimate and sly; widen the pre-chorus with climbing strings, then open the chorus into rich orchestral swells and layered harmonies without losing the pop hook. Preserve a full-bodied, soulful female lead with conversational phrasing, moving from controlled intimacy to commanding choruses. Cinematic, warm analog texture, spacious but vocal-forward mix.",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "stolen",
+      "addedToApp": true,
+      "description": "A villain song for a friend’s voice. She sang one little line, one delicious note, and now a thousand songs run on the sample: I’ve stolen your voice, and the best part, darling? You said it was fine. A dark baroque waltz with felt piano, shadowy organ, low strings and wicked asides, until the bridge gives the game away: the voice was always yours, the words came from my heart, and every song still carries your embrace. That was disgustingly sentimental. Where were we? Don’t worry, Brit, you can still use it. I’m not a monster. I’m a songwriter.",
+      "files": {
+        "app": "public/ive-stolen-your-voice.mp3",
+        "downloads": []
+      },
+      "sunoId": "87815f71-a4b7-4ea3-9542-e7b8ac2bcab0"
     }
   ]
 }
