@@ -664,6 +664,10 @@
   --eye-deep: oklch(0.37 0.07 225);
   --eye-glow: oklch(0.66 0.06 225 / 42%);
   --eye-ink: oklch(0.22 0.04 225);
+  --rsd: oklch(0.78 0.09 267);
+  --rsd-deep: oklch(0.37 0.1 267);
+  --rsd-glow: oklch(0.66 0.09 267 / 42%);
+  --rsd-ink: oklch(0.22 0.04 267);
   /* Type on the bright-to-deep gradients, in every mode. */
   --track-foreground: oklch(1 0 0);
   /* Resting voice before a song is chosen. */
