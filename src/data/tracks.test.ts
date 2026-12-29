@@ -67,6 +67,21 @@ describe.each(TRACK_ORDER)('%s', (id) => {
     })
   })
 
+  // A transcript in the wrong place still "anchors" its lines, squeezed into
+  // seconds: four or more starting within 0.35 s of each other is that fault.
+  it('does not cram its lines on top of each other', () => {
+    if (!t.timing) return
+    const flat = t.timing.lines.flat()
+    let run = 0
+    let worst = 0
+    flat.slice(1).forEach((start, i) => {
+      const gap = start - flat[i]
+      run = gap > 0 && gap < 0.35 ? run + 1 : 0
+      worst = Math.max(worst, run)
+    })
+    expect(worst).toBeLessThan(4)
+  })
+
   it('times every word of a line it times by word', () => {
     const words = t.timing?.words
     if (!words) return

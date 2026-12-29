@@ -10,7 +10,8 @@ line after it. An anchored line also gets a start per word (its heard words
 as heard, the rest spread between them), so the reader can light word by
 word; other lines get null and light as a whole.
 Every transcript pass next to this file (asr/, asr-strict/, ...) is tried and
-the one that anchors the most lines wins.
+the one that anchors the most lines wins; lines a pass crams on top of each
+other do not count for it.
 
 usage: python scripts/timing/align.py [ids...]
 """
@@ -238,9 +239,28 @@ def time_song(stanzas, asr):
     return {"stanzas": stanza_out, "lines": lines_out, "words": words_out}, anchors, unsung, len(flat_keys)
 
 
+CRAM_GAP = 0.35  # lines starting closer than this, four or more in a row, are crammed
+CRAM_RUN = 4
+
+
+def crammed(timing):
+    """Lines in runs that start almost on top of each other: a pass whose
+    words sit in the wrong place still "anchors" them, squeezed into seconds."""
+    flat = [t for stanza in timing["lines"] for t in stanza]
+    total = run = 0
+    for gap in [b - a for a, b in zip(flat, flat[1:])] + [math.inf]:
+        if 0 < gap < CRAM_GAP:
+            run += 1
+            continue
+        if run >= CRAM_RUN:
+            total += run
+        run = 0
+    return total
+
+
 def best_pass(song_id, stanzas):
     """(timing, anchors, unsung, line count, pass name, transcript) from the
-    pass that anchors the most lines."""
+    pass that anchors the most lines, crammed lines not counted."""
     best = None
     for d in sorted(HERE.glob("asr*")):
         path = d / f"{song_id}.json"
@@ -248,7 +268,7 @@ def best_pass(song_id, stanzas):
             continue
         asr = json.loads(path.read_text(encoding="utf-8"))
         timing, anchors, unsung, n = time_song(stanzas, asr)
-        if best is None or len(anchors) > len(best[1]):
+        if best is None or len(anchors) - crammed(timing) > len(best[1]) - crammed(best[0]):
             best = (timing, anchors, unsung, n, d.name, asr)
     return best
 
@@ -291,6 +311,8 @@ def main():
         result, anchors, unsung, n, pass_name, asr = found
         timing[song_id] = result
         skipped = f", {len(unsung)} unsung" if unsung else ""
+        if crammed(result):
+            skipped += f", {crammed(result)} CRAMMED (lines on top of each other: check this pass)"
         print(
             f"{song_id}: {len(anchors)}/{n} lines anchored ({100 * len(anchors) / n:.0f}%) via {pass_name}{skipped}, "
             f"first stanza at {result['stanzas'][0]}s, last at {result['stanzas'][-1]}s of {asr['duration']:.0f}s"

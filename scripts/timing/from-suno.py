@@ -5,7 +5,8 @@ saved from Suno's MCP server, named by song id) and writes
 scripts/timing/asr-suno/<id>.json in the shape transcribe.py writes, so
 align.py tries it beside the Whisper passes and keeps whichever anchors more
 lines. Suno splits words into pieces ("h", "id", "in", "g"); a piece opens a
-new word when white space comes before it. The length comes from
+new word when white space comes before it; a piece holding a whole block of
+text is one Suno never placed and is dropped. The length comes from
 downloads/suno-records/<id>.json when it is there.
 
 usage: python3 scripts/timing/from-suno.py [ids...]
@@ -21,6 +22,7 @@ ROOT = HERE.parents[1]
 ALIGNMENTS = ROOT / "downloads" / "suno-alignment"
 RECORDS = ROOT / "downloads" / "suno-records"
 OUT = HERE / "asr-suno"
+MAX_PIECE_WORDS = 3
 
 
 def join_words(pieces):
@@ -28,6 +30,9 @@ def join_words(pieces):
     words, open_word = [], False
     for piece in pieces:
         text = piece["word"]
+        if len(text.split()) > MAX_PIECE_WORDS:  # a block Suno never placed, squeezed into a moment
+            open_word = False
+            continue
         for k, part in enumerate(re.split(r"(\s+)", text)):
             if not part:
                 continue
