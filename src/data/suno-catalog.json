@@ -3996,6 +3996,30 @@
         "downloads": []
       },
       "sunoId": "8b3738ba-1e1f-4913-b0cc-0070f5e8e41a"
+    },
+    {
+      "id": 157,
+      "title": "Eye of the Storm",
+      "date": "2026-12-16",
+      "weekday": "Wednesday",
+      "version": "v6.1-wild",
+      "type": "Cover",
+      "duration": "4:40",
+      "durationSeconds": 280,
+      "style": "Dark cinematic dark , ritualistic chamber electronica, 68 BPM, deep kick sub-bass, low toms, restrained metallic percussion, orchestral synth pads, rising strings, bell details, layered female vocals, chant responses, analog saturation, cavernous reverb, spacious polished mix, half-time pulse, hypnotic repetition, storm-force dynamics, commanding refrains",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "eye",
+      "addedToApp": true,
+      "description": "Air and storm, in the first person. I stand where the black clouds buckle, where the sea unthreads the land; the wind turns wild around me and I hold a breath of stillness at the center of the gale. I am the eye of the storm, the hush inside its turning, the calm beneath the roar while white fire splits the world. The storm that breaks the branch also sends the rain through the furrows and stirs the seeds beneath. Dark ritual chamber electronica at 68 BPM, low toms, rising strings and storm-force dynamics; when the last black cloud has lifted, I carry quiet in my keeping, a center of my own.",
+      "files": {
+        "app": "public/eye-of-the-storm.mp3",
+        "downloads": []
+      },
+      "sunoId": "990a6ba1-d595-4031-98ed-4253a83306e8"
     }
   ]
 }

@@ -147,6 +147,7 @@ export const trackIdSchema = z.enum([
   'balance',
   'synochky',
   'twosons',
+  'eye',
 ])
 export type TrackId = z.infer<typeof trackIdSchema>
 
@@ -338,6 +339,7 @@ export const TRACK_ORDER: readonly TrackId[] = [
   'balance',
   'synochky',
   'twosons',
+  'eye',
 ]
 
 export const ALBUM = {
@@ -2653,6 +2655,21 @@ export const TRACKS: Record<TrackId, Track> = {
     themeColor: '#030c17',
     timing: timingFor('twosons'),
     ...lyricsFor('twosons'),
+  }),
+  eye: trackSchema.parse({
+    id: 'eye',
+    title: 'Eye of the Storm',
+    dedication: 'By Dustin',
+    written: '2026-12-16',
+    voice: 'Layered voices with chant responses, commanding',
+    description:
+      'Air and storm, in the first person. I stand where the black clouds buckle, where the sea unthreads the land; the wind turns wild around me and I hold a breath of stillness at the center of the gale. I am the eye of the storm, the hush inside its turning, the calm beneath the roar while white fire splits the world. The storm that breaks the branch also sends the rain through the furrows and stirs the seeds beneath. Dark ritual chamber electronica at 68 BPM, low toms, rising strings and storm-force dynamics; when the last black cloud has lifted, I carry quiet in my keeping, a center of my own.',
+    audioFile: 'eye-of-the-storm.mp3',
+    duration: 280,
+    art: { full: 'assets/eye.webp', thumb: 'assets/eye-512.webp' },
+    themeColor: '#030d11',
+    timing: timingFor('eye'),
+    ...lyricsFor('eye'),
   }),
 }
 
