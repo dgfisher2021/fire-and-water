@@ -72,21 +72,26 @@ HAND_DATED = {"baritone", "fire", "water"}
 # A title match needs the lengths to agree this closely (seconds).
 DURATION_SLACK = 5
 
+# audio-retrieve and library-list results saved from Suno's MCP server, one list.
+SUNO_SNAPSHOT = ROOT / "downloads" / "suno-library.json"
 SUNO_PROFILE = "https://studio-api.prod.suno.com/api/profiles/dustin_graham_fisher?page={page}&playlists_sort_by=upvote_count&clips_sort_by=created_at"
 # A Suno id needs the title, the length this closely (seconds) and the style's words to agree.
 SUNO_SLACK = 2
 STYLE_OVERLAP = 0.5
-# Album id -> Suno id where the title on Suno differs from the album's: the
-# French L'espoir ("est à Moi") and the mixes Suno titles like their
-# originals, without "Mashup" or with it doubled. The first Dream, Deduce,
-# Design has no public song (its title now belongs to a December remake in
-# another style), so it stays without an id.
+# Album id -> Suno id where the title on Suno differs from the album's (the
+# French L'espoir, "est à Moi", and the mixes Suno titles like their
+# originals, without "Mashup" or with it doubled) or where several songs
+# share a title and a length. The first Dream, Deduce, Design is private on
+# Suno (d550473a-44a2-4292-b03d-e0a31870c5c3), where a link opens for Dustin
+# alone, so it stays without an id until he publishes it: add it here then.
 SUNO_IDS = {
     "espoir": "1e50a0fb-194e-4338-94c3-d0d461b09dab",
     "dreamtwo": "07fdc5a6-400c-4ff2-95a9-431fd0c609a3",
     "refusegospel": "1fe2e234-d758-463d-8ff6-e4fcbcde2dda",
     "dustmash": "56fb0eac-5e8f-4294-a1cb-a50df5a4d2a8",
     "joy": "061e1165-e378-41ee-a5b1-daf67174b212",
+    "dreamthree": "e0aaf5d6-2147-4ad2-a02c-8709f71ad28d",
+    "synochky": "10d497db-c557-42a3-8857-a14459c76434",
 }
 
 
@@ -147,7 +152,13 @@ def match(songs, tracks):
 
 
 def suno_clips():
-    """Every public song on the profile, a page at a time."""
+    """The songs to match against: the library snapshot saved from Suno's MCP
+    server when there is one (its public songs: a private song's link opens
+    for Dustin alone), else every public song on the profile, a page at a time."""
+    if SUNO_SNAPSHOT.exists():
+        items = json.loads(SUNO_SNAPSHOT.read_text(encoding="utf-8"))
+        print(f"{len(items)} songs from {SUNO_SNAPSHOT.name}")
+        return [{"id": c["id"], "title": c["title"], "metadata": {"tags": c["metadata"].get("style"), "duration": c["metadata"].get("duration")}} for c in items if c.get("visibility") == "public"]
     clips, page = [], 1
     while True:
         req = urllib.request.Request(SUNO_PROFILE.format(page=page), headers={"User-Agent": "Mozilla/5.0"})

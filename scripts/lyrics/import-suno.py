@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT / "scripts/timing"))
 from songs import LYRICS_DIR, is_label, load_songs  # noqa: E402
 
 DEFAULTS = [ROOT / "downloads", pathlib.Path("/mnt/c/Users/dustinf/Downloads/suno songs")]
+RECORDS = "suno-records"  # downloads/suno-records/<id>.json
 CORRECTIONS = HERE / "corrections.json"  # { "<id>": [[pattern, replacement], ...] }
 
 
@@ -57,7 +58,7 @@ def match_song(sheet_slug, songs):
 
 SEPARATOR = re.compile(r"^[\s·•*\-_=~]+$")
 # A section label that opens a stanza even with no blank line before it.
-SECTION = re.compile(r"^\[(intro|verse|pre-chorus|chorus|post-chorus|bridge|hook|refrain|final|breakdown|quiet breakdown|instrumental|outro)\b", re.I)
+SECTION = re.compile(r"^\[(intro|verse|pre-chorus|chorus|post-chorus|bridge|hook|refrain|final|breakdown|quiet breakdown|instrumental|outro|build|slow|response|drop)\b", re.I)
 
 
 def typeset(line):
@@ -89,11 +90,15 @@ def parse_sheet(text, rules=()):
     paragraph that is only labels joins the stanza after it, or is dropped
     when nothing is sung after it (an outro cue)."""
     text = text.replace("\r\n", "\n").lstrip("\ufeff").strip()
+    if text.count("\u2028") > text.count("\n") / 2:  # a sheet of Suno's soft breaks: a plain newline ends the stanza
+        text = text.replace("\n", "\n\n")
+    text = text.replace("\u2028", "\n")
     if len(text) < 20:
         return None
     stanzas, pending = [], []
     for block in re.split(r"\n\s*\n", text):
         lines = [correct(typeset(ln.strip()), rules) for ln in block.split("\n") if ln.strip() and not SEPARATOR.match(ln)]
+        lines = [ln for ln in lines if ln]  # a rule that empties a line drops it
         if not lines:
             continue
         if all(is_label(ln) for ln in lines):
@@ -120,36 +125,47 @@ def main():
         zips += sorted(t.glob("*.zip")) if t.is_dir() else [t]
     songs = load_songs()
     corrections = json.loads(CORRECTIONS.read_text(encoding="utf-8")) if CORRECTIONS.exists() else {}
+    sources = []  # (label, [(name, song id or None, text)])
     for z in zips:
-        print(f"== {z.name}")
         with zipfile.ZipFile(z) as zf:
+            sheets = []
             for name in zf.namelist():
                 # "<slug> (lyrics).txt", or "<slug> (lyrics) - usesuno.com.txt" from the per-song zips
                 if not name.lower().endswith(".txt") or "(lyrics)" not in name.lower():
                     continue
-                sheet_slug = slug(name[: name.lower().rindex("(lyrics)")])
-                song_id = match_song(sheet_slug, songs)
-                if only and song_id not in only:
+                song_id = match_song(slug(name[: name.lower().rindex("(lyrics)")]), songs)
+                sheets.append((name, song_id, zf.read(name).decode("utf-8", "replace")))
+            sources.append((z.name, sheets))
+    for t in targets:
+        # audio-retrieve records saved from Suno's MCP server, named by song id
+        records = sorted((t / RECORDS).glob("*.json")) if t.is_dir() else []
+        if records:
+            sheets = [(r.name, r.stem, json.loads(r.read_text(encoding="utf-8"))["metadata"].get("lyrics") or "") for r in records]
+            sources.append((f"{t.name}/{RECORDS}", sheets))
+    for label, sheets in sources:
+        print(f"== {label}")
+        for name, song_id, text in sheets:
+            if only and song_id not in only:
+                continue
+            if not song_id:
+                print(f"   ? {name}: no song with a matching audio file")
+                continue
+            stanzas = parse_sheet(text, corrections.get(song_id, []))
+            if stanzas is None:
+                print(f"   - {song_id}: empty sheet")
+                continue
+            out = LYRICS_DIR / f"{song_id}.json"
+            if out.exists():
+                current = json.loads(out.read_text(encoding="utf-8"))
+                existing = current if isinstance(current, list) else current.get("stanzas", [])
+                if existing and existing != stanzas and not force:
+                    print(f"   = {song_id}: sheet differs from the existing file, kept (use --force)")
                     continue
-                if not song_id:
-                    print(f"   ? {name}: no song with a matching audio file")
+                if existing == stanzas:
+                    print(f"   = {song_id}: unchanged")
                     continue
-                stanzas = parse_sheet(zf.read(name).decode("utf-8", "replace"), corrections.get(song_id, []))
-                if stanzas is None:
-                    print(f"   - {song_id}: empty sheet in the zip")
-                    continue
-                out = LYRICS_DIR / f"{song_id}.json"
-                if out.exists():
-                    current = json.loads(out.read_text(encoding="utf-8"))
-                    existing = current if isinstance(current, list) else current.get("stanzas", [])
-                    if existing and existing != stanzas and not force:
-                        print(f"   = {song_id}: sheet differs from the existing file, kept (use --force)")
-                        continue
-                    if existing == stanzas:
-                        print(f"   = {song_id}: unchanged")
-                        continue
-                out.write_text(json.dumps(stanzas, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-                print(f"   + {song_id}: {len(stanzas)} stanzas, {sum(len(s) for s in stanzas)} lines")
+            out.write_text(json.dumps(stanzas, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"   + {song_id}: {len(stanzas)} stanzas, {sum(len(s) for s in stanzas)} lines")
 
 
 if __name__ == "__main__":

@@ -124,9 +124,19 @@ classes unstyled (the shell's backdrop went to zero height without blocks).
   `scripts/lyrics/import-suno.py` reads sheets from them (`--only=id,id`
   with `--force` replaces a few; re-run `scripts/timing/align.py` for those
   ids after, the timing follows the sheet) and `scripts/audio-convert.py`
-  turns their M4A into MP3 or WAV with ffmpeg.
+  turns their M4A into MP3 or WAV with ffmpeg. A drop can also come with
+  no zip, from Suno's official MCP server (`suno`) in a session: the
+  results are saved under `downloads/` by song id and the same scripts read
+  them (`suno-records/<id>.json`, an `audio-retrieve` record, is a sheet
+  for `import-suno.py`; `suno-alignment/<id>.json`, an
+  `audio-lyrics-alignment` result, becomes a transcript pass through
+  `scripts/timing/from-suno.py`, no Whisper needed; `suno-library.json`,
+  the `library-list` items, is what `--suno-ids` matches when it exists,
+  public songs only). The reads are free; `audio-download` spends a
+  download credit per song and is asked for first; audio never comes from
+  Suno's CDN. README "From Suno's MCP server".
   `src/data/collections.ts` groups the songs by theme into the albums
-  (`COLLECTIONS` in display order, each with the `cover` song that stands for it;
+  (`COLLECTIONS` in display order, each with the `cover` song that stands for it; the last, `elementals`, mirrors the album Dustin published on Suno, in its order;
   `COLLECTION_OF` typed over every `TrackId` so a new song must be placed);
   `src/lib/sort.ts` orders the Songs list (`sortTracks`, `groupTracks` for
   the albums, `groupTracksByMonth` for the timeline, newest first) and the

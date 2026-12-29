@@ -32,7 +32,7 @@ BREAK_MARGIN = 4.0  # seconds after an anchored line that still belong to that l
 
 
 def norm(tok):
-    return re.sub(r"[^a-z0-9]", "", tok.lower())
+    return re.sub(r"[\W_]", "", tok.lower())  # letters and digits of any script
 
 
 _sim_cache = {}

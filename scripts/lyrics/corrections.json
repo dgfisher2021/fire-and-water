@@ -17,5 +17,48 @@
   ],
   "fate": [["^\\[([^|\\]]+?)\\s*\\|[^\\]]*\\]$", "[\\1]"]],
   "unfinished": [["^\\[([^|\\]]+?)\\s*\\|[^\\]]*\\]$", "[\\1]"]],
-  "joy": [["^‘Round", "’Round"]]
+  "joy": [["^‘Round", "’Round"]],
+  "balance": [
+    [
+      "^\\[([^|\\]]+?)\\s*\\|\\s*([^|\\]]*?:[^|\\]]*?)\\s*\\|[^\\]]*\\]$",
+      "[\\1, \\2]"
+    ],
+    ["^\\[([^|\\]]+?)\\s*\\|[^\\]]*\\]$", "[\\1]"]
+  ],
+  "synochky": [["^\\[([^|\\]]+?)\\s*\\|[^\\]]*\\]$", "[\\1]"]],
+  "twosons": [["^\\[([^|\\]]+?)\\s*\\|[^\\]]*\\]$", "[\\1]"]],
+  "justtoomuch": [["^\\[([^\\]]+?) - [^\\]]*\\]$", "[\\1]"]],
+  "elementstwo": [["^\\[([^\\]]+?) - [^\\]]*\\]$", "[\\1]"]],
+  "saynotwo": [["^\\[([^,\\]]+),[^\\]]*\\]$", "[\\1]"]],
+  "roots": [
+    [
+      "^\\[(?!(?:intro|verse|pre-chorus|chorus|bridge|build|slow|final|outro|instrumental)\\b)[^\\]]*\\]$",
+      ""
+    ]
+  ],
+  "starsigns": [
+    [
+      "^\\[(?!(?:intro|verse|pre-chorus|chorus|bridge|build|slow|final|outro|instrumental)\\b)[^\\]]*\\]$",
+      ""
+    ]
+  ],
+  "wishsee": [
+    [
+      "^\\[(?!(?:intro|verse|pre-chorus|chorus|bridge|build|slow|final|outro|instrumental)\\b)[^\\]]*\\]$",
+      ""
+    ]
+  ],
+  "wishtoo": [
+    [
+      "^\\[(?!(?:intro|verse|pre-chorus|chorus|bridge|build|slow|final|outro|instrumental)\\b)[^\\]]*\\]$",
+      ""
+    ]
+  ],
+  "worlds": [
+    [
+      "^\\[(?!(?:intro|verse|pre-chorus|chorus|bridge|build|slow|final|outro|instrumental)\\b)[^\\]]*\\]$",
+      ""
+    ]
+  ],
+  "deck": [["^‘Tis", "’Tis"]]
 }
