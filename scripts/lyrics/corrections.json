@@ -60,5 +60,12 @@
       ""
     ]
   ],
-  "deck": [["^‘Tis", "’Tis"]]
+  "deck": [["^‘Tis", "’Tis"]],
+  "rsd": [
+    ["^\\[(robotic female voice|female lead|female)(?:,[^\\]]*)?\\]$", "[\\1]"],
+    [
+      "^\\[(?!(?:intro|verse|pre-chorus|chorus|bridge|final chorus|outro|robotic female voice|female lead|female|phone notification)\\b)[^\\]]*\\]$",
+      ""
+    ]
+  ]
 }

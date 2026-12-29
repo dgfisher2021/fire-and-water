@@ -4020,6 +4020,30 @@
         "downloads": []
       },
       "sunoId": "990a6ba1-d595-4031-98ed-4253a83306e8"
+    },
+    {
+      "id": 158,
+      "title": "RSD (Sound the Alarm)",
+      "date": "2026-12-29",
+      "weekday": "Tuesday",
+      "version": "v6.1",
+      "type": "Cover",
+      "duration": "5:38",
+      "durationSeconds": 338,
+      "style": "Electroclash dance-pop; accelerating four-on-the-floor drops follow a near-silent heartbeat pulse; faint electrical hum, ticks, metallic percussion and rising two-tone alarm tones give way to distorted synth bass, hard drums and piercing siren synths. A heartbeat-collapse bridge snaps into a maximal final drop. Tight punchy mix and controlled distortion; intimate female alto, clipped deadpan verses, whispered ad-libs between lines, stacked harmonies on forceful melodic hooks, restrained robotic interjections, theatrical emergency-broadcast phrasing and a dry spoken outro.",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "rsd",
+      "addedToApp": true,
+      "description": "Rejection sensitivity as an emergency broadcast. “We need to talk,” three small words and a loaded gap, and one quiet minute gets promoted to a full emergency dispatch: ribs turn into evidence, the pulse begins to testify, an inner prosecutor yells at an empty room. A cold robotic voice announces REJECTION DETECTED and the threat level rising. Is this a fact? Is this a guess? The bridge slows to a heartbeat: sometimes there’s a fire, sometimes it’s old smoke; check the facts, ask the question, a feeling isn’t proof by itself. Electroclash dance-pop that starts near silence and hits four-on-the-floor drops under two-tone sirens. Then the phone lights up: just wanted to see if you’re free for lunch. False alarm. System operating as designed.",
+      "files": {
+        "app": "public/rsd-sound-the-alarm.mp3",
+        "downloads": []
+      },
+      "sunoId": "3b9f36f7-a634-49c7-a32f-7b200f887575"
     }
   ]
 }

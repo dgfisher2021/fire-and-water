@@ -148,6 +148,7 @@ export const trackIdSchema = z.enum([
   'synochky',
   'twosons',
   'eye',
+  'rsd',
 ])
 export type TrackId = z.infer<typeof trackIdSchema>
 
@@ -340,6 +341,7 @@ export const TRACK_ORDER: readonly TrackId[] = [
   'synochky',
   'twosons',
   'eye',
+  'rsd',
 ]
 
 export const ALBUM = {
@@ -2670,6 +2672,22 @@ export const TRACKS: Record<TrackId, Track> = {
     themeColor: '#030d11',
     timing: timingFor('eye'),
     ...lyricsFor('eye'),
+  }),
+  rsd: trackSchema.parse({
+    id: 'rsd',
+    title: 'RSD (Sound the Alarm)',
+    dedication: 'By Dustin',
+    written: '2026-12-29',
+    voice:
+      'An intimate female alto, clipped and deadpan, with a robotic voice cutting in',
+    description:
+      'Rejection sensitivity as an emergency broadcast. “We need to talk,” three small words and a loaded gap, and one quiet minute gets promoted to a full emergency dispatch: ribs turn into evidence, the pulse begins to testify, an inner prosecutor yells at an empty room. A cold robotic voice announces REJECTION DETECTED and the threat level rising. Is this a fact? Is this a guess? The bridge slows to a heartbeat: sometimes there’s a fire, sometimes it’s old smoke; check the facts, ask the question, a feeling isn’t proof by itself. Electroclash dance-pop that starts near silence and hits four-on-the-floor drops under two-tone sirens. Then the phone lights up: just wanted to see if you’re free for lunch. False alarm. System operating as designed.',
+    audioFile: 'rsd-sound-the-alarm.mp3',
+    duration: 338,
+    art: { full: 'assets/rsd.webp', thumb: 'assets/rsd-512.webp' },
+    themeColor: '#060a18',
+    timing: timingFor('rsd'),
+    ...lyricsFor('rsd'),
   }),
 }
 
