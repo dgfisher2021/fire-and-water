@@ -660,6 +660,10 @@
   --twosons-deep: oklch(0.37 0.15 252);
   --twosons-glow: oklch(0.66 0.14 252 / 42%);
   --twosons-ink: oklch(0.22 0.04 252);
+  --eye: oklch(0.78 0.06 225);
+  --eye-deep: oklch(0.37 0.07 225);
+  --eye-glow: oklch(0.66 0.06 225 / 42%);
+  --eye-ink: oklch(0.22 0.04 225);
   /* Type on the bright-to-deep gradients, in every mode. */
   --track-foreground: oklch(1 0 0);
   /* Resting voice before a song is chosen. */

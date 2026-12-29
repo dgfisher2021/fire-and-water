@@ -88,6 +88,7 @@ export const COLLECTIONS = [
       'roots',
       'tidaltwo',
       'flameismine',
+      'eye',
       'goddess',
       'starsigns',
       'worlds',
@@ -259,4 +260,5 @@ export const COLLECTION_OF: Record<TrackId, CollectionKey> = {
   balance: 'elementals',
   synochky: 'kin',
   twosons: 'kin',
+  eye: 'elementals',
 }
