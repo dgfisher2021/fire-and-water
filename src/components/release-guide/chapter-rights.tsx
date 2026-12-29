@@ -22,12 +22,15 @@ export function ChapterRights() {
         description='Rewritten on 3 September 2026, after the Warner deal.'
       >
         <DataRows>
-          {GUIDE.plans.map(({ name, monthly, yearly, downloads }) => (
+          {GUIDE.plans.map(({ id, name, monthly, yearly, downloads }) => (
             <DataRow
               key={name}
               label={
                 <span className='flex flex-col'>
-                  <span className='text-foreground'>{name}</span>
+                  <span className='text-foreground'>
+                    {name}
+                    {id === GUIDE.plan && ' · your plan'}
+                  </span>
                   <span className='text-[12px] text-muted-foreground'>
                     ${monthly} a month, or ${yearly.toLocaleString('en-US')} a
                     year
