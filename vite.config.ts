@@ -167,7 +167,8 @@ export default defineConfig({
     tailwindcss(),
     staticSite(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // A new version waits for lib/app-update.ts: autoUpdate reloads the page mid-song.
+      registerType: 'prompt',
       includeAssets: ['assets/*.webp', 'assets/*.png', 'robots.txt'],
       manifest: {
         name: 'Fire & Water - Dustin & Alex',
