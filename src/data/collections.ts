@@ -264,4 +264,6 @@ export const COLLECTION_OF: Record<TrackId, CollectionKey> = {
   rsd: 'enough',
   stolen: 'silicon',
   misiats: 'kin',
+  knock: 'kin',
+  postukai: 'kin',
 }

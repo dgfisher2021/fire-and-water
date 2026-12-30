@@ -74,5 +74,19 @@
       "^\\[(?!(?:intro|verse|pre-chorus|chorus|bridge|final chorus|outro|spoken)\\b)[^\\]]*\\]$",
       ""
     ]
+  ],
+  "knock": [
+    [
+      "^\\[([^:\\]]+):\\s*(?:whispered haunting\\s+)?(Female Vocal|Male Vocal|Male and Female Duet)[^\\]]*\\]$",
+      "[\\1: \\2]"
+    ],
+    ["^\\[[^:\\]]*\\]$", ""]
+  ],
+  "postukai": [
+    [
+      "^\\[([^:\\]]+):\\s*(?:whispered haunting\\s+)?(Female Vocal|Male Vocal|Male and Female Duet)[^\\]]*\\]$",
+      "[\\1: \\2]"
+    ],
+    ["^\\[[^:\\]]*\\]$", ""]
   ]
 }
