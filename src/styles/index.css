@@ -672,6 +672,10 @@
   --stolen-deep: oklch(0.37 0.15 124);
   --stolen-glow: oklch(0.66 0.14 124 / 42%);
   --stolen-ink: oklch(0.22 0.04 124);
+  --misiats: oklch(0.78 0.09 278);
+  --misiats-deep: oklch(0.37 0.1 278);
+  --misiats-glow: oklch(0.66 0.09 278 / 42%);
+  --misiats-ink: oklch(0.22 0.04 278);
   /* Type on the bright-to-deep gradients, in every mode. */
   --track-foreground: oklch(1 0 0);
   /* Resting voice before a song is chosen. */
