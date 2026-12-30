@@ -272,6 +272,7 @@ Each song has its own accent color that tints the whole app while it is showing.
 - Shareable deep links — `/lyrics/dust` opens straight to a song (old `#water` links still work); native share sheet on phones, copy-link elsewhere
 - Print-friendly lyrics
 - Installable PWA that works offline (app shell, artwork and fonts cached; audio streams)
+  - **Updates:** a new version never reloads the page under a song. It waits (`src/lib/app-update.ts`) and is taken once nothing is playing and the app is in the background, or the next time the app is opened. With `?debug` the log records `update` lines.
 
 ## Release guide
 
