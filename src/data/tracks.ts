@@ -2735,7 +2735,7 @@ export const TRACKS: Record<TrackId, Track> = {
   knock: trackSchema.parse({
     id: 'knock',
     title: 'Knock on Wood',
-    dedication: 'A mother and her son, answering each other',
+    dedication: 'For George’s mom, from Dustin',
     written: '2026-12-29',
     voice:
       'A woman’s whispered incantations and a man’s answer, over war drums and strings',
@@ -2751,7 +2751,7 @@ export const TRACKS: Record<TrackId, Track> = {
   postukai: trackSchema.parse({
     id: 'postukai',
     title: 'Постукай по дереву',
-    dedication: 'A mother and her son, answering each other',
+    dedication: 'For George’s mom, from Dustin',
     written: '2026-12-29',
     voice:
       'A woman’s whispered incantations and a man’s answer, over war drums and strings',
