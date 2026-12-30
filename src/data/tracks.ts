@@ -151,6 +151,8 @@ export const trackIdSchema = z.enum([
   'rsd',
   'stolen',
   'misiats',
+  'knock',
+  'postukai',
 ])
 export type TrackId = z.infer<typeof trackIdSchema>
 
@@ -346,6 +348,8 @@ export const TRACK_ORDER: readonly TrackId[] = [
   'rsd',
   'stolen',
   'misiats',
+  'knock',
+  'postukai',
 ]
 
 export const ALBUM = {
@@ -461,6 +465,8 @@ const PARTNERS: Partial<Record<TrackId, TrackId>> = {
   deck: 'joy',
   keepers: 'angels',
   misiats: 'always',
+  knock: 'postukai',
+  postukai: 'knock',
 }
 
 export function comparePartner(id: TrackId): TrackId {
@@ -2725,6 +2731,39 @@ export const TRACKS: Record<TrackId, Track> = {
     themeColor: '#080a18',
     timing: timingFor('misiats'),
     ...lyricsFor('misiats'),
+  }),
+  knock: trackSchema.parse({
+    id: 'knock',
+    title: 'Knock on Wood',
+    dedication: 'A mother and her son, answering each other',
+    written: '2026-12-29',
+    voice:
+      'A woman’s whispered incantations and a man’s answer, over war drums and strings',
+    description:
+      'A mother and her son, verse against verse. She whispers the old protections: knock on wood, one, two, three, hide your joy, keep your blessings close to your chest, because the eyes of envy watch and burn and a serpent hides beneath the rose. He hears the love that put the warnings there and answers with a gesture of his own: knock three times, let shadows fall, middle fingers raised, their envy isn’t mine to bear. Her bridge tells where the fear comes from, a child held against the cold when those she trusted closed the door; his tells of the chosen few who sat beside him when all he owned could fit one room. Tfu, tfu, tfu on one side, one finger raised on the other, and an outro they sing together: bless this home and family. Dark ritual art-pop with war drums, trip-hop percussion and strings that turn from ominous to luminous. Explicit, kept as sung. Постукай по дереву is the same song in Ukrainian.',
+    audioFile: 'knock-on-wood.mp3',
+    duration: 348,
+    art: { full: 'assets/knock.webp', thumb: 'assets/knock-512.webp' },
+    themeColor: '#120905',
+    timing: timingFor('knock'),
+    ...lyricsFor('knock'),
+  }),
+  postukai: trackSchema.parse({
+    id: 'postukai',
+    title: 'Постукай по дереву',
+    dedication: 'A mother and her son, answering each other',
+    written: '2026-12-29',
+    voice:
+      'A woman’s whispered incantations and a man’s answer, over war drums and strings',
+    lang: 'uk',
+    description:
+      'Sung in Ukrainian: Knock on Wood, a mother and her son, verse against verse. Постукай по дереву, раз, два, три: she whispers the old protections against the evil eye, an оберіг up the sleeve, a дуля in the left pocket, тьху, тьху, тьху. He keeps her prayer like a letter and answers, повір мені, мамо, я теж чаклую, with a sign of his own for the envious. Her bridge is the winter she never wants him to know; his is the angels who came on foot and held out their hands. Dark ritual art-pop with war drums, trip-hop percussion and strings that turn from ominous to luminous. Explicit, kept as sung. Knock on Wood is the same song in English.',
+    audioFile: 'postukai-po-derevu.mp3',
+    duration: 358,
+    art: { full: 'assets/postukai.webp', thumb: 'assets/postukai-512.webp' },
+    themeColor: '#120905',
+    timing: timingFor('postukai'),
+    ...lyricsFor('postukai'),
   }),
 }
 
