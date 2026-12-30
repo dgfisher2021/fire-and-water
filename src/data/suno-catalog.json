@@ -4068,6 +4068,30 @@
         "downloads": []
       },
       "sunoId": "87815f71-a4b7-4ea3-9542-e7b8ac2bcab0"
+    },
+    {
+      "id": 160,
+      "title": "Один нам місяць",
+      "date": "2026-12-29",
+      "weekday": "Tuesday",
+      "version": "v6.1",
+      "type": "Cover",
+      "duration": "5:28",
+      "durationSeconds": 328,
+      "style": "Cinematic chamber electronica with Ukrainian neo-folk framing, slow half-time pulse, intimate warm male lead vocal with ceremonial phrasing, restrained metallic percussion and resonant low toms, atmospheric opening with close piano and soft drone, verses kept sparse, pre-chorus gradually lifting with rising strings, chorus opening into a powerful beat and broad strings, bridge pulls back then builds to an empowered final chorus, cavernous reverb, subtle analog saturation, polished dynamic mix",
+      "styleTruncated": false,
+      "tag": null,
+      "status": "Published",
+      "batch": null,
+      "source": "app",
+      "appId": "misiats",
+      "addedToApp": true,
+      "description": "Sung in Ukrainian: Always There for Me, for Mum. Before he knew a word she held him close and gave him strength; her moonchild, taught to listen to the tides, raised on the killer whales of the bedtime tales and the coat that kept out the cold. Two water hearts and one moon shining for them both, and a promise to shield her from the storms now: everything good in me is from you, мамо. Chamber electronica with Ukrainian neo-folk framing, close piano, rising strings and a slow half-time pulse. Always There for Me is the same song in English.",
+      "files": {
+        "app": "public/odyn-nam-misiats.mp3",
+        "downloads": []
+      },
+      "sunoId": "f5b3c60a-3791-4f03-9132-f4f3a414f8c4"
     }
   ]
 }

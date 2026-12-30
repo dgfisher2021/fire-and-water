@@ -150,6 +150,7 @@ export const trackIdSchema = z.enum([
   'eye',
   'rsd',
   'stolen',
+  'misiats',
 ])
 export type TrackId = z.infer<typeof trackIdSchema>
 
@@ -344,6 +345,7 @@ export const TRACK_ORDER: readonly TrackId[] = [
   'eye',
   'rsd',
   'stolen',
+  'misiats',
 ]
 
 export const ALBUM = {
@@ -458,6 +460,7 @@ const PARTNERS: Partial<Record<TrackId, TrackId>> = {
   twosons: 'synochky',
   deck: 'joy',
   keepers: 'angels',
+  misiats: 'always',
 }
 
 export function comparePartner(id: TrackId): TrackId {
@@ -2706,6 +2709,22 @@ export const TRACKS: Record<TrackId, Track> = {
     themeColor: '#090d02',
     timing: timingFor('stolen'),
     ...lyricsFor('stolen'),
+  }),
+  misiats: trackSchema.parse({
+    id: 'misiats',
+    title: 'Один нам місяць',
+    dedication: 'For Mum, from Dustin',
+    written: '2026-12-29',
+    voice: 'A warm, intimate male voice over piano, strings and low toms',
+    lang: 'uk',
+    description:
+      'Sung in Ukrainian: Always There for Me, for Mum. Before he knew a word she held him close and gave him strength; her moonchild, taught to listen to the tides, raised on the killer whales of the bedtime tales and the coat that kept out the cold. Two water hearts and one moon shining for them both, and a promise to shield her from the storms now: everything good in me is from you, мамо. Chamber electronica with Ukrainian neo-folk framing, close piano, rising strings and a slow half-time pulse. Always There for Me is the same song in English.',
+    audioFile: 'odyn-nam-misiats.mp3',
+    duration: 328,
+    art: { full: 'assets/misiats.webp', thumb: 'assets/misiats-512.webp' },
+    themeColor: '#080a18',
+    timing: timingFor('misiats'),
+    ...lyricsFor('misiats'),
   }),
 }
 
